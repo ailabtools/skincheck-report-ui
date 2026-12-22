@@ -37,8 +37,7 @@ const FIVE_LAYER_LABELS = {
 const STEP3_STATUS_COPY = {
   loaded: 'Analysis ready',
   missing: 'No image available',
-  notReturned: 'Unavailable',
-  noLayers: 'No views available for this dimension',
+  noLayers: 'No views available for this report.',
 };
 
 const STEP3_BOUNDARY_COPY = {
@@ -169,6 +168,415 @@ function ApiConcernReferences({ advice = [], title }) {
   );
 }
 
+// Keep shared maps in both groups, but visit them only once in reading order.
+function groupViews(views) {
+  const groups = new Map(
+    Object.entries(MAP_DIMENSION_DEFINITIONS).map(([id, definition]) => [
+      id,
+      { id, label: definition.en, maps: [] },
+    ])
+  );
+  for (const view of views) {
+    for (const id of view.dimensionIds || [view.dimensionId || view.domain]) {
+      if (!groups.has(id)) {
+        groups.set(id, { id, label: view.dimensionLabel || view.label, maps: [] });
+      }
+      groups.get(id).maps.push(view);
+    }
+  }
+  return [...groups.values()].filter(group => group.maps.length);
+}
+
+const DESKTOP_QUERY = '(min-width: 1024px)';
+
+function subscribeToDesktop(onChange) {
+  const media = window.matchMedia(DESKTOP_QUERY);
+  media.addEventListener('change', onChange);
+  return () => media.removeEventListener('change', onChange);
+}
+
+// The photo form can change the available height without resizing the viewport.
+function observeToolbar(resize) {
+  const toolbar = document.querySelector('header.no-print');
+  if (!toolbar) return;
+  const observer = new ResizeObserver(resize);
+  observer.observe(toolbar);
+  return observer;
+}
+
+function LayerDirectory({
+  groups,
+  activeGroup,
+  selectedView,
+  selectView,
+  viewKindIcon,
+  viewKindLabel,
+  current,
+  total,
+  move,
+  collapsed,
+  onToggle,
+}) {
+  const sidebarRef = React.useRef(null);
+  const listRef = React.useRef(null);
+  const activeItemRef = React.useRef(null);
+  const groupId = activeGroup.id;
+  const activeCollapsed = Boolean(collapsed[groupId]);
+
+  // Account for the header until it scrolls away. Keep the visible part of
+  // the report in place when the next layer has a shorter evidence panel.
+  React.useEffect(() => {
+    const sidebar = sidebarRef.current;
+    const reader = sidebar.parentElement;
+    const fit = () => {
+      const top = reader.getBoundingClientRect().top;
+      const height = window.innerHeight;
+      const inset = 16;
+      sidebar.style.maxHeight = `${Math.max(180, height - Math.max(inset, top) - inset)}px`;
+      // Bound the reserved space when reading far down a long report.
+      reader.style.minHeight = `${Math.min(height * 1.25, height - top) - inset}px`;
+    };
+    fit();
+    const observer = observeToolbar(fit);
+    window.addEventListener('scroll', fit, { passive: true });
+    window.addEventListener('resize', fit);
+    return () => {
+      observer?.disconnect();
+      reader.style.removeProperty('min-height');
+      window.removeEventListener('scroll', fit);
+      window.removeEventListener('resize', fit);
+    };
+  }, []);
+
+  React.useEffect(() => {
+    const list = listRef.current;
+    const item = activeItemRef.current;
+    if (!list || !item || activeCollapsed) return;
+
+    // Keep the selection visible as the sticky directory resizes after a step change.
+    const reveal = () => {
+      const bounds = list.getBoundingClientRect();
+      const row = item.getBoundingClientRect();
+      if (row.top < bounds.top) list.scrollTop += row.top - bounds.top - 4;
+      else if (row.bottom > bounds.bottom) list.scrollTop += row.bottom - bounds.bottom + 4;
+    };
+    reveal();
+    const observer = new ResizeObserver(reveal);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, [groupId, selectedView.id, activeCollapsed]);
+
+  const focus =
+    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#209d90]';
+  const arrow = `${focus} inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#cddedb] bg-white text-lg text-[#00685f] transition-colors hover:border-[#80b5ad] hover:bg-[#e9f6f3]`;
+
+  return (
+    <nav
+      ref={sidebarRef}
+      data-sidebar
+      aria-label="Analysis dimensions"
+      className="sticky top-4 flex max-h-[calc(100dvh-2rem)] min-w-0 flex-col self-start overflow-hidden rounded-xl border border-[#cadbd9] bg-white shadow-sm"
+    >
+      <div className="flex shrink-0 items-center gap-1.5 border-b border-[#dce7e5] bg-[#f5faf9] p-2.5">
+        <span className="font-semibold text-sm text-[#24443f]">Layers</span>
+        <span
+          role="status"
+          aria-atomic="true"
+          className="mr-auto text-xs font-semibold tabular-nums text-[#426862]"
+        >
+          <span className="sr-only">{selectedView.label} </span>
+          <span data-progress>
+            {current + 1} / {total}
+          </span>
+        </span>
+        {total > 1 && (
+          <>
+            <button
+              type="button"
+              data-direction="prev"
+              aria-label="Prev"
+              title="Prev"
+              aria-keyshortcuts="ArrowLeft"
+              className={arrow}
+              onClick={() => move(-1)}
+            >
+              <span aria-hidden="true">←</span>
+            </button>
+            <button
+              type="button"
+              data-direction="next"
+              aria-label="Next"
+              title="Next"
+              aria-keyshortcuts="ArrowRight"
+              className={arrow}
+              onClick={() => move(1)}
+            >
+              <span aria-hidden="true">→</span>
+            </button>
+          </>
+        )}
+      </div>
+      <div
+        ref={listRef}
+        data-layer-list
+        className="min-h-0 divide-y divide-[#e5eceb] overflow-y-auto overscroll-contain [scrollbar-width:thin] [scrollbar-color:#b3ccc7_transparent]"
+      >
+        {groups.map(group => {
+          const active = group.id === groupId;
+          const expanded = !collapsed[group.id];
+          const listId = `layers-${group.id}`;
+          return (
+            <div key={group.id} className="px-1.5 py-1">
+              <button
+                type="button"
+                data-dimension-id={group.id}
+                aria-expanded={expanded}
+                aria-controls={listId}
+                onClick={() => onToggle(group.id)}
+                className={`${focus} flex min-h-9 w-full items-center gap-1.5 rounded-lg px-1.5 py-1 text-left text-[13px] font-semibold leading-4 transition-colors hover:bg-[#f1f7f6] ${active ? 'text-[#00685f]' : 'text-[#253f3c]'}`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`material-symbols-outlined shrink-0 text-base transition-transform ${expanded ? '' : '-rotate-90'}`}
+                >
+                  expand_more
+                </span>
+                <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{group.label}</span>
+                <span
+                  data-count
+                  className={`min-w-5 rounded-full px-1 text-center text-[11px] leading-5 tabular-nums ${active ? 'bg-[#d7f2ec] text-[#00685f]' : 'bg-[#eef3f3] text-[#516966]'}`}
+                >
+                  {group.maps.length}
+                </span>
+              </button>
+              <div id={listId} hidden={!expanded} className="space-y-0.5 pb-1">
+                {group.maps.map(view => {
+                  const selected = active && view.id === selectedView.id;
+                  return (
+                    <button
+                      key={view.id}
+                      ref={selected ? activeItemRef : null}
+                      type="button"
+                      data-view-id={view.id}
+                      data-view-kind={view.kind}
+                      aria-pressed={selected}
+                      aria-label={`${view.label || view.sourceField} · ${viewKindLabel(view.kind)}`}
+                      onClick={() => selectView(view, group.id)}
+                      className={`${focus} flex min-h-9 w-full scroll-mt-11 scroll-mb-1 items-center gap-2 rounded-lg py-1.5 pl-5 pr-2 text-left text-xs leading-[17px] transition-colors ${
+                        selected
+                          ? 'bg-[#00685f] font-semibold text-white'
+                          : 'font-medium text-[#435b59] hover:bg-[#eef7f5] hover:text-[#00685f]'
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`material-symbols-outlined shrink-0 text-[16px] ${selected ? 'text-white' : 'text-[#648680]'}`}
+                      >
+                        {viewKindIcon(view.kind)}
+                      </span>
+                      <span className="min-w-0 whitespace-normal [overflow-wrap:anywhere]">
+                        {view.label || view.sourceField}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </nav>
+  );
+}
+
+function LayerNavigation({
+  groups,
+  activeGroup,
+  views,
+  selectedView,
+  selectView: onSelect,
+  viewKindLabel,
+  viewKindIcon,
+}) {
+  const desktop = React.useSyncExternalStore(
+    subscribeToDesktop,
+    () => window.matchMedia(DESKTOP_QUERY).matches,
+    () => false
+  );
+  const navRef = React.useRef(null);
+  const [collapsed, setCollapsed] = React.useState({});
+  const toggleGroup = id => {
+    setCollapsed(previous => ({ ...previous, [id]: !previous[id] }));
+  };
+  const selectView = (view, groupId) => {
+    // Expand the target in the same update as the image and progress counter.
+    const target = groupId || groups.find(group => group.maps.includes(view))?.id;
+    if (collapsed[target]) setCollapsed({ ...collapsed, [target]: false });
+    onSelect(view, target);
+  };
+  const current = views.findIndex(view => view.id === selectedView.id);
+  const move = delta => {
+    if (views.length < 2) return;
+    const view = views[(current + delta + views.length) % views.length];
+    selectView(view);
+  };
+
+  React.useEffect(() => {
+    const onKeyDown = event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      if (
+        event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey ||
+        event.metaKey || event.shiftKey || views.length < 2 ||
+        !window.matchMedia('(min-width: 768px)').matches ||
+        event.target.isContentEditable ||
+        event.target.closest?.('input, textarea, select, [role="textbox"], [role="slider"], [role="dialog"]')
+      ) return;
+      event.preventDefault();
+      move(event.key === 'ArrowRight' ? 1 : -1);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  });
+
+  // Reveal both active chips without scrolling the face or evidence out of view.
+  React.useEffect(() => {
+    if (desktop) return;
+    const reveal = () => {
+      const nav = navRef.current;
+      if (!nav) return;
+      for (const chip of nav.querySelectorAll('[aria-pressed="true"]')) {
+        const row = chip.parentElement;
+        if (row.scrollWidth <= row.clientWidth) continue;
+        const left = chip.getBoundingClientRect().left - row.getBoundingClientRect().left;
+        const inset = row.hasAttribute('data-dimensions') ? 12 : 0;
+        if (left < inset || left + chip.offsetWidth > row.clientWidth - inset) {
+          row.scrollLeft += left - (row.clientWidth - chip.offsetWidth) / 2;
+        }
+      }
+    };
+    reveal();
+    window.addEventListener('resize', reveal);
+    return () => window.removeEventListener('resize', reveal);
+  }, [desktop, activeGroup?.id, selectedView.id]);
+
+  if (desktop && activeGroup) {
+    return (
+      <LayerDirectory
+        groups={groups}
+        activeGroup={activeGroup}
+        selectedView={selectedView}
+        selectView={selectView}
+        viewKindIcon={viewKindIcon}
+        viewKindLabel={viewKindLabel}
+        current={current}
+        total={views.length}
+        move={move}
+        collapsed={collapsed}
+        onToggle={toggleGroup}
+      />
+    );
+  }
+
+  const rowClass =
+    'flex min-w-0 items-center gap-1.5 overflow-x-auto overscroll-x-contain motion-safe:scroll-smooth [scrollbar-width:thin] md:flex-wrap md:overflow-visible';
+  const buttonClass =
+    'inline-flex shrink-0 items-center justify-center gap-1.5 border text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#279f91] min-[1400px]:text-[13px]';
+  const arrowClass = `${buttonClass} min-h-10 rounded-lg border-[#ccdcd9] bg-white px-3 text-[#00685f] hover:border-[#80b5ad] hover:bg-[#eff9f7]`;
+
+  return (
+    <nav
+      ref={navRef}
+      aria-label="Analysis dimensions"
+      className="min-w-0 border-y border-[#dbe5e4] bg-white md:rounded-xl md:border md:shadow-sm"
+    >
+      {!activeGroup ? (
+        <p className="p-3 text-sm text-on-surface-variant">{STEP3_STATUS_COPY.noLayers}</p>
+      ) : (
+        <>
+          <div
+            data-dimensions
+            role="group"
+            aria-label="Analysis dimensions"
+            className={`${rowClass} px-3 py-2 max-md:[mask-image:linear-gradient(to_right,transparent,black_12px,black_calc(100%_-_12px),transparent)] md:gap-[5px] md:py-3 min-[1400px]:gap-1.5 min-[1400px]:px-4`}
+          >
+            {groups.map(group => {
+              const active = group.id === activeGroup.id;
+              return (
+                <button
+                  key={group.id}
+                  type="button"
+                  data-dimension-id={group.id}
+                  aria-pressed={active}
+                  onClick={() => selectView(active ? selectedView : group.maps[0], group.id)}
+                  className={`${buttonClass} min-h-10 whitespace-nowrap rounded-full px-2.5 md:min-h-9 md:gap-1 md:px-2 min-[1400px]:px-2.5 ${active
+                    ? 'border-[#00685f] bg-[#00685f] text-white'
+                    : 'border-[#d8e2e1] text-[#384d4a] hover:border-[#80b5ad] hover:bg-[#f1f9f8]'}`}
+                >
+                  {group.label}
+                  <span
+                    data-count
+                    className={`min-w-[18px] rounded-full px-1 text-[11px] leading-[18px] tabular-nums ${active
+                      ? 'bg-white/20 text-white'
+                      : 'bg-[#edf3f2] text-[#516966]'}`}
+                  >
+                    {group.maps.length}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <div className="flex min-w-0 flex-col gap-2 border-t border-[#e0e9e8] bg-[#f6f9fa] px-3 py-2 md:flex-row md:items-center md:justify-between md:gap-4 md:rounded-b-xl min-[1400px]:px-4">
+            <div role="group" aria-label="Layers" className={rowClass}>
+              {activeGroup.maps.map(view => (
+                <button
+                  key={view.id}
+                  type="button"
+                  data-view-id={view.id}
+                  data-view-kind={view.kind}
+                  aria-pressed={view.id === selectedView.id}
+                  aria-label={`${view.label || view.sourceField} · ${viewKindLabel(view.kind)}`}
+                  onClick={() => selectView(view, activeGroup.id)}
+                  className={`${buttonClass} min-h-10 max-w-full rounded-lg px-2 py-1.5 text-left md:px-2.5 ${activeGroup.maps.length === 2 ? 'max-md:shrink' : ''} ${view.id === selectedView.id
+                    ? 'border-[#70b8ae] bg-[#def3ef] text-[#005c53]'
+                    : 'border-[#d8e2e1] bg-white text-[#384d4a] hover:border-[#80b5ad] hover:bg-[#eff9f7]'}`}
+                >
+                  <span className="material-symbols-outlined shrink-0 text-[17px]" aria-hidden="true">
+                    {viewKindIcon(view.kind)}
+                  </span>
+                  <span className="min-w-0 [overflow-wrap:anywhere]">{view.label || view.sourceField}</span>
+                </button>
+              ))}
+            </div>
+            {views.length > 1 && (
+              <div className="flex shrink-0 items-center justify-between gap-2">
+                <button type="button" data-direction="prev" className={arrowClass} onClick={() => move(-1)}>
+                  <span aria-hidden="true" className="text-base">←</span>Prev
+                </button>
+                <span role="status" aria-atomic="true" className="min-w-14 text-center text-sm font-semibold tabular-nums text-[#354c49]">
+                  <span className="sr-only">{selectedView.label} </span>
+                  <span data-progress>{current + 1} / {views.length}</span>
+                </span>
+                <button type="button" data-direction="next" className={arrowClass} onClick={() => move(1)}>
+                  Next<span aria-hidden="true" className="text-base">→</span>
+                </button>
+              </div>
+            )}
+          </div>
+        </>
+      )}
+    </nav>
+  );
+}
+
+function overlayStyle(layer, portrait) {
+  // Standalone masks from imported JSON have no portrait to blend with.
+  if (!portrait) return { backgroundColor: 'white' };
+  return {
+    mixBlendMode: layer.overlayBlendMode || 'normal',
+    opacity: layer.overlayOpacity ?? 0.9,
+  };
+}
+
 function MobileMapsView({
   onAction,
   advisory,
@@ -189,16 +597,6 @@ function MobileMapsView({
   activeAngle,
   availableAngles,
   setActiveAngle,
-  setActiveDimensionId,
-  dimensionGroups,
-  angleViews,
-  activeDimensionLayers,
-  visibleDimensionId,
-  availableInDimension,
-  isViewAvailable,
-  selectView,
-  layerTabClass,
-  viewKindIcon,
   viewKindLabel,
   metricRows,
   metricTone,
@@ -259,84 +657,13 @@ function MobileMapsView({
     const value = [selectedLayer.summary, selectedLayer.measured, selectedLayer.action][index];
     return mobileCopy(value, '');
   };
-  const compactDimensionLabels = {
-    hydration: 'Hydration',
-    sensitivity: 'Redness',
-    pigmentation: 'Pigment',
-    texture: 'Texture',
-    pores_blackheads: 'Pores',
-    eye_area: 'Eye area',
-    oil_balance: 'Oil',
-    blemishes: 'Blemishes',
-    lines_wrinkles: 'Wrinkles',
-  };
 
   return (
-    <div className="maps-mobile-view md:hidden">
-      <div className="maps-mobile-controls">
-        <div className="maps-mobile-dimensions" aria-label={'Analysis dimensions'}>
-          <button
-            type="button"
-            aria-pressed={visibleDimensionId === 'all'}
-            className={`maps-mobile-chip ${visibleDimensionId === 'all' ? 'is-active' : ''}`}
-            onClick={() => setActiveDimensionId('all')}
-          >
-            <span>{'All'}</span>
-            <span className="maps-mobile-chip-count">
-              {angleViews.filter(view => isViewAvailable(view.id)).length}/{angleViews.length}
-            </span>
-          </button>
-          {dimensionGroups.map(group => (
-            <button
-              key={group.id}
-              type="button"
-              aria-pressed={visibleDimensionId === group.id}
-              aria-label={`${group.label} ${availableInDimension(group)}/${group.maps.length}`}
-              className={`maps-mobile-chip ${visibleDimensionId === group.id ? 'is-active' : ''}`}
-              onClick={() => {
-                setActiveDimensionId(group.id);
-                const first = group.maps.find(item => isViewAvailable(item.id)) || group.maps[0];
-                if (first) selectView(first.id, undefined, group.id);
-              }}
-            >
-              <span>{compactDimensionLabels[group.id] || group.label}</span>
-              <span className="maps-mobile-chip-count">
-                {availableInDimension(group)}/{group.maps.length}
-              </span>
-            </button>
-          ))}
-        </div>
-        <div className="maps-mobile-layers" aria-label={'Results in this dimension'}>
-          {activeDimensionLayers.length ? (
-            activeDimensionLayers.map(item => (
-              <button
-                key={item.id}
-                type="button"
-                aria-label={`${item.label || item.sourceField} · ${viewKindLabel(item.kind)}`}
-                data-view-id={item.id}
-                data-view-kind={item.kind}
-                aria-pressed={selectedView.id === item.id}
-                className={`${layerTabClass(item.id)} maps-mobile-layer`}
-                onClick={event => selectView(item.id, event)}
-              >
-                <span className="material-symbols-outlined" aria-hidden="true">
-                  {viewKindIcon(item.kind)}
-                </span>
-                <span className="max-w-[9rem] truncate">{item.label || item.sourceField}</span>
-                {!isViewAvailable(item.id) && (
-                  <span className="maps-mobile-unavailable">{statusCopy.notReturned}</span>
-                )}
-              </button>
-            ))
-          ) : (
-            <span className="px-2 py-1 text-xs text-on-surface-variant">
-              {'No layers in this dimension'}
-            </span>
-          )}
-        </div>
-      </div>
-
-      <section className="maps-mobile-stage" aria-label={'Skin analysis image'}>
+    <div className="maps-mobile-view md:hidden !bg-[#172236]">
+      <section
+        className="maps-mobile-stage !min-h-[200px] [&>:is(img,svg)]:!top-14 [&>:is(img,svg)]:!h-[calc(100%-7rem)]"
+        aria-label="Skin analysis image"
+      >
         <div className="maps-mobile-stage-title">
           <span className="maps-mobile-status-dot" />
           <span>{selectedView.title || selectedView.label || 'Skin analysis result'}</span>
@@ -373,10 +700,7 @@ function MobileMapsView({
             alt={selectedLayer.label || selectedLayer.title || 'Skin analysis image overlay'}
             className="maps-mobile-image-overlay"
             src={selectedOverlayImage}
-            style={{
-              mixBlendMode: selectedLayer.overlayBlendMode || 'normal',
-              opacity: selectedLayer.overlayOpacity ?? 0.9,
-            }}
+            style={overlayStyle(selectedLayer, selectedOriginal)}
           />
         )}
         {selectedCoordinateLayers.length > 0 && coordinateViewBox && (
@@ -419,7 +743,10 @@ function MobileMapsView({
         )}
       </section>
 
-      <section className="maps-mobile-summary" aria-label={'Current analysis summary'}>
+      <section
+        className="maps-mobile-summary !mt-[calc(72px+env(safe-area-inset-bottom))]"
+        aria-label="Current analysis summary"
+      >
         <div className="maps-mobile-summary-heading">
           <div className="min-w-0">
             <p className="maps-mobile-eyebrow">{'STEP 3 · DETAILED ANALYSIS'}</p>
@@ -647,6 +974,39 @@ function reportStatusForMobile(available, statusCopy) {
 }
 
 function AnalysisViews({ onAction, layer, report, portraits = {} }) {
+  const mapsRef = React.useRef(null);
+  // Fit the photo and its overlay together, independent of the current page scroll.
+  React.useLayoutEffect(() => {
+    const maps = mapsRef.current;
+    const fit = () => {
+      if (!maps) return;
+      if (document.fullscreenElement) return;
+      const mobile = window.matchMedia('(max-width: 767px)').matches;
+      const frame = maps.querySelector(mobile ? '.maps-mobile-stage' : '[data-map-frame]');
+      if (!frame) return;
+      const actions = mobile && maps.querySelector('.maps-mobile-summary-actions');
+      const bottom = actions ? actions.getBoundingClientRect().top : window.innerHeight;
+      const top = frame.getBoundingClientRect().top + window.scrollY;
+      frame.style.maxHeight = `${Math.max(160, Math.floor(bottom - top - 12))}px`;
+    };
+    fit();
+    // Measure after the breakpoint switches between the directory and the chips.
+    let pending;
+    const resize = () => {
+      window.cancelAnimationFrame(pending);
+      pending = window.requestAnimationFrame(fit);
+    };
+    const observer = observeToolbar(resize);
+    document.addEventListener('fullscreenchange', resize);
+    window.addEventListener('resize', resize);
+    return () => {
+      observer?.disconnect();
+      document.removeEventListener('fullscreenchange', resize);
+      window.cancelAnimationFrame(pending);
+      window.removeEventListener('resize', resize);
+    };
+  }, [layer]);
+
   const evidence = report?.mapAnalysis || {};
   const fiveLayerTitles = FIVE_LAYER_TITLES;
   const labels = FIVE_LAYER_LABELS;
@@ -672,45 +1032,31 @@ function AnalysisViews({ onAction, layer, report, portraits = {} }) {
     if (view.kind === 'roi') return Boolean(view.imagesByAngle?.[activeAngle]);
     return !view.availableAngles || view.availableAngles.includes(activeAngle);
   };
-  const angleViews = availableViews;
+  const angleViews = availableViews.filter(isViewAvailableAtAngle);
+  const groups = groupViews(angleViews);
+  const orderedViews = [
+    ...new Map(groups.flatMap(group => group.maps.map(view => [view.id, view]))).values(),
+  ];
   const requestedView = viewById[layer];
-  const selectedView =
-    requestedView || angleViews.find(isViewAvailableAtAngle) || angleViews[0] || {};
+  const selectedView = isViewAvailableAtAngle(requestedView)
+    ? requestedView
+    : groups.find(group => requestedView?.dimensionIds?.includes(group.id))?.maps[0] ||
+      orderedViews[0] ||
+      {};
+  const [preferredGroup, setPreferredGroup] = React.useState(null);
+  const matchingGroups = groups.filter(group => group.maps.includes(selectedView));
+  const activeDimension =
+    matchingGroups.find(group => group.id === preferredGroup) || matchingGroups[0];
+  const selectView = (view, groupId = null) => {
+    setPreferredGroup(groupId);
+    onAction?.(view.id);
+  };
   const selectedLayer = selectedView.layerId
     ? { ...(evidence[selectedView.layerId] || {}), ...selectedView }
     : selectedView;
   const hasReportedCareAdvice = (selectedLayer.concernAdvice || []).some(
     concern => (concern.dailyCare || []).length > 0 || (concern.generalCare || []).length > 0
   );
-  const dimensionGroups = Object.entries(MAP_DIMENSION_DEFINITIONS).map(([id, definition]) => ({
-    id,
-    label: definition.en,
-    maps: angleViews.filter(item => (item.dimensionIds || [item.dimensionId]).includes(id)),
-  }));
-  const [activeDimensionId, setActiveDimensionId] = React.useState('all');
-  const derivedDimensionId = selectedView.dimensionId || selectedView.domain;
-  const visibleDimensionId =
-    activeDimensionId === 'all' || dimensionGroups.some(group => group.id === activeDimensionId)
-      ? activeDimensionId
-      : derivedDimensionId || 'all';
-  // A layer chosen under All can activate a dimension beyond the edge of the strip.
-  // Move only the strip so the photo stays in place.
-  const mapsRoot = React.useRef(null);
-  React.useEffect(() => {
-    const selected = mapsRoot.current.querySelectorAll('button[aria-pressed="true"]');
-    for (const button of selected) {
-      const strip = button.parentElement;
-      if (!button.offsetWidth || strip.scrollWidth <= strip.clientWidth) continue;
-      const { left, right } = button.getBoundingClientRect();
-      const bounds = strip.getBoundingClientRect();
-      if (left < bounds.left || right > bounds.right) {
-        strip.scrollLeft += (left + right - bounds.left - bounds.right) / 2;
-      }
-    }
-  }, [visibleDimensionId, selectedView.id]);
-  const activeDimension = dimensionGroups.find(item => item.id === visibleDimensionId);
-  const activeDimensionLayers =
-    visibleDimensionId === 'all' ? angleViews : activeDimension?.maps || [];
   const availableAngles = ['front', 'left', 'right'].filter(angle => Boolean(portraits[angle]));
   const selectedOriginal =
     selectedView.baseCompatible === false ? '' : portraits[activeAngle] || '';
@@ -760,21 +1106,6 @@ function AnalysisViews({ onAction, layer, report, portraits = {} }) {
     selectedView.kind === 'coordinates'
       ? selectedAvailable && coordinateSummary(selectedCoordinateCount, selectedView.label)
       : selectedLayer.metrics?.map(metric => metric.join(': ')).join(' · ');
-  const isViewAvailable = target => isViewAvailableAtAngle(viewById[target]);
-  const selectView = (nextView, event, dimensionId) => {
-    const view = viewById[nextView];
-    setActiveDimensionId(
-      dimensionId ||
-        ((view?.dimensionIds || [view?.dimensionId]).includes(activeDimensionId)
-          ? activeDimensionId
-          : view?.dimensionId || null)
-    );
-    onAction?.(nextView, event);
-  };
-  const topTabClass = target =>
-    `px-3.5 py-1.5 rounded-full font-label-md text-label-md whitespace-nowrap transition-colors ${visibleDimensionId === target ? 'bg-stitch-primary text-on-primary shadow-sm' : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low'}`;
-  const layerTabClass = target =>
-    `layer-tab whitespace-nowrap flex-shrink-0 px-3 py-2 text-xs sm:text-label-md font-label-md rounded-lg transition-all flex items-center gap-1.5 ${selectedView.id === target ? 'bg-stitch-primary text-on-primary shadow-sm' : 'bg-surface-container-low text-on-surface-variant hover:text-on-surface hover:bg-surface-container'} ${isViewAvailable(target) ? '' : 'opacity-75'}`;
   const viewKindIcon = kind =>
     kind === 'photo'
       ? 'photo_camera'
@@ -814,162 +1145,79 @@ function AnalysisViews({ onAction, layer, report, portraits = {} }) {
   };
   const metricRows = selectedLayer.metrics || [];
   const metricNotes = [selectedLayer.summary, selectedLayer.measured, selectedLayer.action];
-  const availableInDimension = group => group.maps.filter(isViewAvailableAtAngle).length;
   const advisory =
     'This analysis is for cosmetic skincare guidance only. It does not replace an examination by a dermatologist.';
   return (
     <main
-      ref={mapsRoot}
-      className="detailed-maps-root flex-1 w-full px-margin-md md:px-margin py-space-md max-w-full space-y-space-md"
+      ref={mapsRef}
+      className="detailed-maps-root flex-1 w-full px-margin-md md:px-margin py-space-md max-w-full md:space-y-space-md"
     >
-      <MobileMapsView
-        onAction={onAction}
-        advisory={advisory}
-        angleLabel={angleLabel}
-        originalAlt={originalAlt}
-        selectedView={selectedView}
-        selectedLayer={selectedLayer}
-        selectedAvailable={selectedAvailable}
-        selectedOriginal={selectedOriginal}
-        setLoadedPortrait={setLoadedPortrait}
-        selectedOverlayImage={selectedOverlayImage}
-        selectedCoordinateLayers={selectedCoordinateLayers}
-        coordinateViewBox={coordinateViewBox}
-        selectedCoordinateCount={selectedCoordinateCount}
-        measuredDescription={measuredDescription}
-        measuredMetrics={measuredMetrics}
-        userFacingLayerDescription={userFacingLayerDescription}
-        activeAngle={activeAngle}
-        availableAngles={availableAngles}
-        setActiveAngle={setActiveAngle}
-        setActiveDimensionId={setActiveDimensionId}
-        dimensionGroups={dimensionGroups}
-        angleViews={angleViews}
-        activeDimensionLayers={activeDimensionLayers}
-        visibleDimensionId={visibleDimensionId}
-        availableInDimension={availableInDimension}
-        isViewAvailable={isViewAvailable}
-        selectView={selectView}
-        layerTabClass={layerTabClass}
-        viewKindIcon={viewKindIcon}
-        viewKindLabel={viewKindLabel}
-        metricRows={metricRows}
-        metricTone={metricTone}
-        metricWidth={metricWidth}
-        fiveLayerTitles={fiveLayerTitles}
-        labels={labels}
-        statusCopy={statusCopy}
-        boundaryCopy={boundaryCopy}
-        hasReportedCareAdvice={hasReportedCareAdvice}
-        hasTechnicalCopy={hasTechnicalCopy}
-        visualAvailable={Boolean(report?.mapAnalysis?.visual?.result)}
-      />
-      <div className="hidden space-y-space-md md:block">
-        <div className="stitch-clinical-advisory bg-surface-container-low border border-outline-variant rounded-xl p-space-sm md:px-space-md flex items-start sm:items-center justify-between gap-space-sm">
-          <div className="flex items-center gap-space-sm">
-            <span
-              className="material-symbols-outlined text-stitch-primary text-xl flex-shrink-0"
-              data-icon="info"
-            >
-              {'info'}
-            </span>
-            <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-              {advisory}
-            </p>
-          </div>
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-label-sm bg-surface-container-lowest border border-outline-variant text-stitch-primary flex-shrink-0">
-            <span className="w-1.5 h-1.5 rounded-full bg-stitch-primary animate-pulse"></span>
-            {report?.mapAnalysis?.visual?.result ? statusCopy.loaded : statusCopy.missing}
+      <div className="stitch-clinical-advisory bg-surface-container-low border border-outline-variant rounded-xl p-space-sm md:px-space-md hidden md:flex items-start sm:items-center justify-between gap-space-sm">
+        <div className="flex items-center gap-space-sm">
+          <span
+            className="material-symbols-outlined text-stitch-primary text-xl flex-shrink-0"
+            data-icon="info"
+          >
+            {'info'}
           </span>
+          <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            {advisory}
+          </p>
         </div>
-        <div className="overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest shadow-sm">
-          <div className="flex min-w-0 flex-col gap-1 px-space-sm py-space-xs">
-            <span className="shrink-0 px-2 pt-1 font-label-sm text-xs font-semibold uppercase tracking-[0.08em] text-on-surface-variant">
-              {'Analysis dimensions'}
-            </span>
-            <div
-              aria-label={'Analysis dimensions'}
-              className="flex min-w-0 items-center gap-space-sm overflow-x-auto scrollbar-none"
-            >
-              <button
-                aria-pressed={visibleDimensionId === 'all'}
-                className={topTabClass('all')}
-                onClick={() => setActiveDimensionId('all')}
-              >
-                {`All · ${angleViews.filter(isViewAvailableAtAngle).length}/${angleViews.length}`}
-              </button>
-              {dimensionGroups.map(group => (
-                <button
-                  key={group.id}
-                  aria-pressed={visibleDimensionId === group.id}
-                  className={topTabClass(group.id)}
-                  onClick={() => {
-                    setActiveDimensionId(group.id);
-                    const first =
-                      group.maps.find(item => isViewAvailable(item.id)) || group.maps[0];
-                    if (first) selectView(first.id, undefined, group.id);
-                  }}
-                >
-                  {group.label}
-                  <span className="ml-1 text-xs opacity-70">
-                    {`${availableInDimension(group)}/${group.maps.length}`}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="border-t border-outline-variant bg-surface-container-low/50 px-space-md py-space-sm">
-            <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center">
-              <div className="flex shrink-0 items-center justify-between gap-3 sm:w-32 sm:flex-col sm:items-start sm:gap-0">
-                <span className="font-label-sm text-xs font-semibold uppercase tracking-[0.08em] text-on-surface-variant">
-                  {'Results in this dimension'}
-                </span>
-                <span className="text-xs text-on-surface-variant">
-                  {`${activeDimensionLayers.length} results`}
-                </span>
-              </div>
-              <div
-                aria-label={'Results in this dimension'}
-                className="flex min-w-0 items-center gap-1.5 overflow-x-auto scrollbar-none"
-              >
-                {activeDimensionLayers.length ? (
-                  activeDimensionLayers.map(item => (
-                    <button
-                      key={item.id}
-                      aria-label={`${item.label || item.sourceField} · ${viewKindLabel(item.kind)}`}
-                      className={`${layerTabClass(item.id)} min-h-11 border px-2.5 py-1.5 ${selectedView.id === item.id ? 'border-stitch-primary' : 'border-transparent'}`}
-                      data-view-id={item.id}
-                      data-view-kind={item.kind}
-                      id={item.id}
-                      aria-pressed={selectedView.id === item.id}
-                      onClick={event => selectView(item.id, event)}
-                      type="button"
-                    >
-                      <span
-                        className="material-symbols-outlined text-[16px]"
-                        data-icon={viewKindIcon(item.kind)}
-                      >
-                        {viewKindIcon(item.kind)}
-                      </span>
-                      <span>
-                        <span data-preserve-api-text="true">{item.label || item.sourceField}</span>
-                      </span>
-                      {!isViewAvailableAtAngle(item) && (
-                        <span className="text-xs text-slate-500">{statusCopy.notReturned}</span>
-                      )}
-                    </button>
-                  ))
-                ) : (
-                  <span className="px-2 text-xs text-on-surface-variant">
-                    {statusCopy.noLayers}
-                  </span>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
-          <section className="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-xl p-space-md shadow-sm flex flex-col space-y-space-md">
+        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-label-sm bg-surface-container-lowest border border-outline-variant text-stitch-primary flex-shrink-0">
+          <span className="w-1.5 h-1.5 rounded-full bg-stitch-primary animate-pulse"></span>
+          {report?.mapAnalysis?.visual?.result ? statusCopy.loaded : statusCopy.missing}
+        </span>
+      </div>
+      {requestedView && selectedView.id && requestedView !== selectedView && (
+        <p role="status" data-fallback className="bg-teal-50 px-3 py-2 text-sm text-teal-950">
+          {requestedView.label} is unavailable. Showing {selectedView.label}.
+        </p>
+      )}
+      <div className="md:grid md:grid-cols-1 md:gap-4 lg:grid-cols-[248px_minmax(0,1fr)] lg:items-start">
+        <LayerNavigation
+          groups={groups}
+          activeGroup={activeDimension}
+          views={orderedViews}
+          selectedView={selectedView}
+          selectView={selectView}
+          viewKindIcon={viewKindIcon}
+          viewKindLabel={viewKindLabel}
+        />
+        <MobileMapsView
+          onAction={onAction}
+          advisory={advisory}
+          angleLabel={angleLabel}
+          originalAlt={originalAlt}
+          selectedView={selectedView}
+          selectedLayer={selectedLayer}
+          selectedAvailable={selectedAvailable}
+          selectedOriginal={selectedOriginal}
+          setLoadedPortrait={setLoadedPortrait}
+          selectedOverlayImage={selectedOverlayImage}
+          selectedCoordinateLayers={selectedCoordinateLayers}
+          coordinateViewBox={coordinateViewBox}
+          selectedCoordinateCount={selectedCoordinateCount}
+          measuredDescription={measuredDescription}
+          measuredMetrics={measuredMetrics}
+          userFacingLayerDescription={userFacingLayerDescription}
+          activeAngle={activeAngle}
+          availableAngles={availableAngles}
+          setActiveAngle={setActiveAngle}
+          viewKindLabel={viewKindLabel}
+          metricRows={metricRows}
+          metricTone={metricTone}
+          metricWidth={metricWidth}
+          fiveLayerTitles={fiveLayerTitles}
+          labels={labels}
+          statusCopy={statusCopy}
+          boundaryCopy={boundaryCopy}
+          hasReportedCareAdvice={hasReportedCareAdvice}
+          hasTechnicalCopy={hasTechnicalCopy}
+          visualAvailable={Boolean(report?.mapAnalysis?.visual?.result)}
+        />
+        <div className="hidden min-w-0 grid-cols-1 gap-4 [overflow-wrap:anywhere] md:grid xl:grid-cols-12">
+          <section className="min-w-0 xl:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-xl p-space-md shadow-sm flex flex-col space-y-space-md">
             <div className="flex flex-col gap-space-sm border-b border-outline-variant pb-space-sm">
               <div>
                 <div className="flex items-center gap-2">
@@ -986,6 +1234,7 @@ function AnalysisViews({ onAction, layer, report, portraits = {} }) {
             </div>
             <div
               ref={imageStage}
+              data-map-frame
               className="relative w-full aspect-[4/3] bg-surface-container-highest rounded-lg overflow-hidden border border-outline-variant select-none group"
             >
               <div className="absolute inset-0 w-full h-full bg-surface-container-highest">
@@ -1025,10 +1274,7 @@ function AnalysisViews({ onAction, layer, report, portraits = {} }) {
                     }
                     className="pointer-events-none absolute inset-0 h-full w-full object-contain"
                     src={selectedOverlayImage}
-                    style={{
-                      mixBlendMode: selectedLayer.overlayBlendMode || 'normal',
-                      opacity: selectedLayer.overlayOpacity ?? 0.9,
-                    }}
+                    style={overlayStyle(selectedLayer, selectedOriginal)}
                   />
                 )}
                 <div className="absolute inset-0 pointer-events-none">
@@ -1198,11 +1444,11 @@ function AnalysisViews({ onAction, layer, report, portraits = {} }) {
               </div>
             )}
           </section>
-          <section className="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-xl p-space-md shadow-sm flex flex-col justify-between space-y-space-md">
+          <section className="min-w-0 xl:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-xl p-space-md shadow-sm flex flex-col justify-between space-y-space-md">
             <div>
               <div className="flex items-center justify-between border-b border-outline-variant pb-space-sm">
                 <div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                     <h3 className="font-headline-sm text-headline-sm text-on-surface">
                       {fiveLayerTitles.title}
                     </h3>

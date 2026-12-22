@@ -279,6 +279,13 @@ export default function ReportStudio({ liveEnabled }) {
   const [step, setStep] = useState('overview');
   const [moduleId, setModuleId] = useState(null);
   const [layer, setLayer] = useState('layerPore');
+  const previousStep = useRef(step);
+
+  useEffect(() => {
+    if (previousStep.current === step) return;
+    previousStep.current = step;
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [step]);
 
   useEffect(() => {
     const url = record.portrait;
@@ -287,31 +294,24 @@ export default function ReportStudio({ liveEnabled }) {
     };
   }, [record]);
 
-  function navigate(next) {
-    if (next !== step) {
-      setStep(next);
-      window.scrollTo(0, 0);
-    }
-  }
-
   function changeRecord(next) {
     setRecord(next);
     setRevision(current => current + 1);
     setLayer('layerPore');
     setModuleId(null);
     setStep('overview');
-    window.scrollTo(0, 0);
+    if (step === 'overview') window.scrollTo(0, 0);
   }
 
   function handleAction(action, event) {
     if (event?.currentTarget?.tagName === 'A') event.preventDefault();
     if (action.startsWith('view-evidence:')) {
       setLayer(action.slice('view-evidence:'.length));
-      navigate('maps');
-    } else if (action.startsWith('2.')) navigate('overview');
+      setStep('maps');
+    } else if (action.startsWith('2.')) setStep('overview');
     else if (action.startsWith('3.') || action === 'maps' || action === 'view-evidence')
-      navigate('maps');
-    else if (action.startsWith('4.') || action === 'routine') navigate('routine');
+      setStep('maps');
+    else if (action.startsWith('4.') || action === 'routine') setStep('routine');
     else setLayer(action);
   }
 
@@ -327,7 +327,7 @@ export default function ReportStudio({ liveEnabled }) {
         record={record}
         onLoad={changeRecord}
         step={step}
-        onStep={navigate}
+        onStep={setStep}
         liveEnabled={liveEnabled}
       />
       <ReportBoundary key={revision}>
