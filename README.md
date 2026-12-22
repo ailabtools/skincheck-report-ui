@@ -1,4 +1,5 @@
 # SkinCheck Report UI
+[![CI](https://github.com/ailabtools/skincheck-report-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/ailabtools/skincheck-report-ui/actions/workflows/ci.yml)
 
 An English Next.js template for turning a Skin Analysis Pro response into a report. Explore scores in **Overview**, compare image layers and region outlines in **Skin maps**, review **Care plan**, then choose **PDF → Print / Save PDF**. The step numbers follow the analysis workflow, with photo capture as Step 1.
 
