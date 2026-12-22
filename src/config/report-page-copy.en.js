@@ -1,0 +1,66 @@
+const copy = {
+  chapter: 'Skin Profile & Overview',
+  chapterMeta: 'Pro result · mapped to the stable report schema',
+  reportMeta: 'Sampling time: Not available',
+  sourceLabel: 'Pro analysis result',
+  overallTitle: 'Overall skin status',
+  overallMetric: 'Multi-dimensional score (higher indicates a more stable result)',
+  overallSummary: score =>
+    `Overall score: ${score}/100. Explore individual scores, observations and maps below.`,
+  scoreScale: ['0 attention', '60 baseline', '80 stable', '100 strong'],
+  severityLegend: [
+    {
+      code: 'mild',
+      label: 'Mild',
+      range: '80-100',
+    },
+    {
+      code: 'moderate',
+      label: 'Moderate',
+      range: '60-79',
+    },
+    {
+      code: 'severe',
+      label: 'Severe',
+      range: '40-59',
+    },
+    {
+      code: 'extreme',
+      label: 'Extreme',
+      range: '0-39',
+    },
+  ],
+  profileTitle: 'Skin profile',
+  profileBadge: 'Structured analysis result',
+  skinType: 'Skin type',
+  skinTone: 'Skin tone & ITA',
+  skinHue: 'Skin hue & HA',
+  age: 'Estimated skin age',
+  qualityTitle: 'Image-quality signals',
+  qualityFaceRatio: 'Face ratio',
+  qualityHair: 'Hair occlusion',
+  qualityGlasses: 'Glasses signal',
+  qualityOrientation: 'Orientation',
+  qualityNoGlasses: 'Not detected',
+  qualityNoValue: 'No result',
+  focusTitle: 'Priority findings',
+  focusDescription: 'Ordered by returned score from low to high for quick review of the report.',
+  domainTitle: 'Base score dimensions',
+  domainDescription:
+    'These 11 dimensions map directly to score_info; missing scores are not fabricated.',
+  domainProgressTitle: '11 base score dimensions',
+  domainProgressDescription:
+    'Higher scores indicate a more stable result; colours show the current attention level.',
+  moduleTitle: '8 skin analysis modules',
+  moduleDescription: 'Each section summarizes visible skin findings and related scores.',
+  scoreUnit: '/ 100',
+  countUnit: 'items',
+  areaUnit: 'facial share',
+  severityUnit: 'signal level',
+  dataReturned: 'Analysis complete',
+  noScore: 'No score',
+  detailLink: 'View evidence map',
+  parserIssues: count =>
+    count ? `${count} structural note${count === 1 ? '' : 's'}` : 'Schema validation passed',
+};
+export default copy;

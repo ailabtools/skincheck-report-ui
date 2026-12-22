@@ -1,0 +1,216 @@
+{
+  "skinAnalysis": {
+    "metric": {
+      "totalScore": {
+        "label": "Overall score"
+      },
+      "skinAge": {
+        "label": "Skin age"
+      },
+      "skinType": {
+        "label": "Skin type"
+      },
+      "skinTone": {
+        "label": "Skin tone"
+      },
+      "skinHue": {
+        "label": "Skin hue"
+      },
+      "imageQuality": {
+        "label": "Image quality"
+      },
+      "pores": {
+        "label": "Pores"
+      },
+      "poresForehead": {
+        "label": "Forehead pores"
+      },
+      "poresLeftCheek": {
+        "label": "Left-cheek pores"
+      },
+      "poresRightCheek": {
+        "label": "Right-cheek pores"
+      },
+      "poresJaw": {
+        "label": "Jaw pores"
+      },
+      "blackheads": {
+        "label": "Blackheads"
+      },
+      "acne": {
+        "label": "Acne"
+      },
+      "wrinkles": {
+        "label": "Wrinkles"
+      },
+      "eyeBags": {
+        "label": "Eye bags"
+      },
+      "darkCircles": {
+        "label": "Dark circles"
+      },
+      "oiliness": {
+        "label": "Oiliness"
+      },
+      "moisture": {
+        "label": "Hydration"
+      },
+      "sensitivity": {
+        "label": "Sensitivity"
+      },
+      "pigmentation": {
+        "label": "Pigmentation"
+      },
+      "roughness": {
+        "label": "Roughness"
+      },
+      "spots": {
+        "label": "Spots"
+      },
+      "moles": {
+        "label": "Moles"
+      }
+    },
+    "severity": {
+      "none": "None",
+      "mild": "Mild",
+      "moderate": "Moderate",
+      "severe": "Severe",
+      "poor": "Poor",
+      "fair": "Fair",
+      "good": "Good",
+      "excellent": "Excellent",
+      "unknown": "Unknown"
+    },
+    "value": {
+      "skinType": {
+        "oily": "Oily skin",
+        "dry": "Dry skin",
+        "neutral": "Neutral skin",
+        "combination": "Combination skin"
+      },
+      "skinTone": {
+        "veryLight": "Very light",
+        "light": "Light",
+        "intermediate": "Intermediate",
+        "tan": "Tan",
+        "brown": "Brown",
+        "dark": "Dark",
+        "abnormal": "Abnormal"
+      },
+      "skinHue": {
+        "yellowish": "Yellowish",
+        "neutral": "Neutral",
+        "reddish": "Reddish",
+        "abnormal": "Abnormal"
+      },
+      "eyeBags": {
+        "none": "No eye bags",
+        "present": "Eye bags present"
+      },
+      "acne": {
+        "none": "No acne detected",
+        "present": "Acne detected"
+      },
+      "moles": {
+        "none": "No moles detected",
+        "present": "Moles detected"
+      },
+      "darkCircles": {
+        "none": "No dark circles",
+        "pigmented": "Pigmented",
+        "vascular": "Vascular",
+        "structural": "Structural"
+      }
+    },
+    "issue": {
+      "unknownEnum": "Unable to map value {{value}} at {{path}}.",
+      "unknownSeverity": "Unable to map severity value at {{path}}.",
+      "missingFieldDefinition": "The field {{field}} is present but its business definition is not confirmed.",
+      "missingScore": "No score is available for this metric.",
+      "invalidScoreRange": "The score {{value}} is outside the supported range of 0–100.",
+      "missingTranslation": "Missing translation for {{key}}.",
+      "apiError": "The Skin Analysis API returned error code {{code}}.",
+      "apiWarning": "The Skin Analysis API returned a warning: {{warning}}.",
+      "invalidResponseShape": "The response does not contain a valid result object.",
+      "unsupportedLocale": "Locale {{locale}} is not available in this parser phase; using {{fallback}}."
+    }
+  },
+  "carePlanContent": {
+    "eyebrow": "Cosmetic skincare reference · Results and routine",
+    "title": "Skin Concerns & Daily Care Plan",
+    "overviewNotReturned": "The API did not return an overview.",
+    "reportStatus": "Care report status",
+    "recommendationStatus": "Recommendation status",
+    "sourceLanguage": "Content language",
+    "notReturned": "Not returned by the API",
+    "priorityCount": "Priority care concerns",
+    "priorityCountDetail": "From the product recommendation response",
+    "morningCount": "Morning care steps",
+    "eveningCount": "Evening care steps",
+    "steps": "steps",
+    "productCount": "Primary products",
+    "productCountDetail": "Count from the purchase guidance response",
+    "concernsTitle": "Skin observations and priority concerns",
+    "priorityNotReturned": "The API did not return priority concerns.",
+    "otherReportConcerns": "Other report findings not prioritized for care",
+    "otherReportConcernsNote": "These findings appear in the care report but not in the recommendation response's priority concerns, so they are not presented as priorities in this routine.",
+    "reportConcernMissing": "No matching concern record was found in the care report.",
+    "sectionAnalysis": "Concern analysis",
+    "sectionGuidance": "Care guidance",
+    "sectionPlan": "Plan overview",
+    "sectionRoutine": "Daily routine",
+    "sectionSafety": "Care boundaries",
+    "focus": "Concern",
+    "priority": "Care priority",
+    "reportAssessment": "Report assessment",
+    "severityScore": "Severity score",
+    "assessmentDisagreement": "Assessment differs",
+    "regionalHeterogeneity": "Regional variation",
+    "appearance": "Appearance explanation",
+    "dailyCare": "Daily care focus",
+    "boundary": "Interpretation boundary",
+    "routineLinks": "Linked care steps",
+    "morning": "Morning",
+    "evening": "Evening",
+    "specialCare": "Special care",
+    "step": "Step",
+    "noRoutineLink": "This concern is not linked to a specific step in this routine.",
+    "guidanceTitle": "Daily care principles",
+    "generalCareTitle": "General care guidance",
+    "dailyCareTitle": "Concern-specific care guidance",
+    "guidanceNotReturned": "The API did not return related guidance.",
+    "planOverviewTitle": "Plan guidance and product compatibility",
+    "purchaseGuidance": "Purchase guidance",
+    "primaryProducts": "Primary product count",
+    "alternativeProducts": "Alternative product count",
+    "optionalProducts": "Optional product count",
+    "compatibility": "Compatibility notes",
+    "compatibilityNotReturned": "The API did not return compatibility notes.",
+    "routineTitle": "Daily morning and evening routine",
+    "morningRoutine": "Morning routine",
+    "morningSubtitle": "Shown in the order returned by the API; no steps are inferred",
+    "eveningRoutine": "Evening routine",
+    "eveningSubtitle": "Shown in the order returned by the API; no steps are inferred",
+    "routineNotReturned": "The API did not return steps for this time of day.",
+    "specialCareEmpty": "The API did not return special-care steps for this response.",
+    "productNotReturned": "The API did not return product information.",
+    "viewProduct": "View product",
+    "linkNotReturned": "No purchase link returned",
+    "whyThisStep": "Why this step",
+    "usage": "How to use",
+    "frequency": "Frequency",
+    "quantity": "Amount",
+    "usageNotReturned": "The API did not return frequency, amount, or instructions.",
+    "cautions": "Cautions",
+    "cautionsNotReturned": "The API did not return cautions.",
+    "coveredConcerns": "Linked concern IDs",
+    "noCoveredConcerns": "The API did not return linked concerns.",
+    "alternatives": "Alternative products for this step",
+    "alternativesNotReturned": "The API did not return alternatives.",
+    "professionalTitle": "Professional evaluation and use limitations",
+    "professionalEvaluation": "When to consider professional evaluation",
+    "useLimitations": "Use limitations in the report",
+    "nonDiagnosticDisclaimer": "This content is for cosmetic skincare reference only. It is not a medical diagnosis or a substitute for professional evaluation."
+  }
+}

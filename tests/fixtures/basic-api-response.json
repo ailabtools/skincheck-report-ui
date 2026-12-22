@@ -1,0 +1,107 @@
+{
+  "error_code": 0,
+  "error_detail": {
+    "status_code": 200,
+    "code": "",
+    "code_message": "",
+    "message": ""
+  },
+  "face_rectangle": {
+    "width": 476,
+    "top": 307,
+    "height": 476,
+    "left": 602
+  },
+  "result": {
+    "pores_left_cheek": {
+      "confidence": 0.9594132,
+      "value": 1
+    },
+    "nasolabial_fold": {
+      "confidence": 0.3439247,
+      "value": 0
+    },
+    "eye_pouch": {
+      "confidence": 0.8798287,
+      "value": 1
+    },
+    "forehead_wrinkle": {
+      "confidence": 0.0006536785,
+      "value": 0
+    },
+    "skin_spot": {
+      "confidence": 0.4174169,
+      "value": 0
+    },
+    "acne": {
+      "confidence": 0.22537604,
+      "value": 0
+    },
+    "pores_forehead": {
+      "confidence": 0.8934136,
+      "value": 0
+    },
+    "pores_jaw": {
+      "confidence": 0.9999778,
+      "value": 0
+    },
+    "left_eyelids": {
+      "confidence": 0.9441087,
+      "value": 2
+    },
+    "eye_finelines": {
+      "confidence": 0.049877677,
+      "value": 0
+    },
+    "dark_circle": {
+      "confidence": 0.76775575,
+      "value": 0
+    },
+    "crows_feet": {
+      "confidence": 0.000304903,
+      "value": 0
+    },
+    "pores_right_cheek": {
+      "confidence": 0.9998155,
+      "value": 1
+    },
+    "blackhead": {
+      "confidence": 5.646328e-7,
+      "value": 0
+    },
+    "glabella_wrinkle": {
+      "confidence": 0.0020397312,
+      "value": 0
+    },
+    "mole": {
+      "confidence": 0.9999914,
+      "value": 1
+    },
+    "skin_type": {
+      "details": [
+        {
+          "confidence": 0.121762946,
+          "value": 0
+        },
+        {
+          "confidence": 0.000108535714,
+          "value": 0
+        },
+        {
+          "confidence": 0.317251,
+          "value": 0
+        },
+        {
+          "confidence": 0.5608775,
+          "value": 1
+        }
+      ],
+      "skin_type": 3
+    },
+    "right_eyelids": {
+      "confidence": 0.9996018,
+      "value": 1
+    }
+  },
+  "warning": []
+}

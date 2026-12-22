@@ -1,0 +1,341 @@
+{
+  "status": "complete",
+  "reason": null,
+  "overview": "This routine prioritizes severe Pigmentary dark-circle appearance, Excess sebum; also addresses moderate Enlarged facial pores, Skin dehydration appearance. Several concerns can share basic cleansing, moisturizing and daytime sun-care steps without adding a separate product for every concern.",
+  "purchase_guidance": "The routine uses 5 primary products; the 10 alternatives are same-step substitutes and do not all need to be purchased.",
+  "priority_concerns": [
+    {
+      "concern_id": "DARK_CIRCLE_PIGMENTARY",
+      "severity": "severe"
+    },
+    {
+      "concern_id": "EXCESS_SEBUM",
+      "severity": "severe"
+    },
+    {
+      "concern_id": "ENLARGED_FACIAL_PORES",
+      "severity": "moderate"
+    },
+    {
+      "concern_id": "SKIN_DEHYDRATION",
+      "severity": "moderate"
+    },
+    {
+      "concern_id": "OPEN_COMEDONES",
+      "severity": "mild"
+    },
+    {
+      "concern_id": "PHOTOAGING_FINE_LINES",
+      "severity": "mild"
+    },
+    {
+      "concern_id": "ROUGH_SKIN_TEXTURE",
+      "severity": "mild"
+    },
+    {
+      "concern_id": "ACNE_PAPULAR",
+      "severity": "unknown"
+    },
+    {
+      "concern_id": "BROWN_SPOT_UNSPECIFIED",
+      "severity": "unknown"
+    },
+    {
+      "concern_id": "FRECKLE_LIKE_PATTERN",
+      "severity": "unknown"
+    },
+    {
+      "concern_id": "POST_ACNE_ERYTHEMA_OR_MARK",
+      "severity": "unknown"
+    }
+  ],
+  "shopping_summary": {
+    "primary_product_count": 5,
+    "optional_product_count": 0,
+    "alternative_product_count": 10
+  },
+  "morning": [
+    {
+      "step_order": 1,
+      "slot_id": "CLEANSER",
+      "category": "basic",
+      "covered_concerns": [
+        "ACNE_PAPULAR",
+        "OPEN_COMEDONES"
+      ],
+      "product": {
+        "product_id": "PRD_5CE5889DE28BAF16438A5218",
+        "brand_name": "Clinique",
+        "product_name": "Anti-Blemish Solutions™ Cleansing Foam",
+        "purchase_url": null
+      },
+      "alternatives": [
+        {
+          "product_id": "PRD_3B14784B842B67F735BFF534",
+          "brand_name": "Inkey List",
+          "product_name": "Salicylic Acid Cleanser Duo",
+          "purchase_url": null
+        },
+        {
+          "product_id": "PRD_6AC9054C80C3C2F7FB738008",
+          "brand_name": "Inkey List",
+          "product_name": "Salicylic Acid Cleanser - 150ml",
+          "purchase_url": null
+        }
+      ],
+      "why_this_step": "This gentle cleansing step prepares skin for later care.",
+      "usage": {
+        "frequency": null,
+        "quantity": null,
+        "instructions": []
+      },
+      "cautions": [
+        "Massage gently over wet skin, avoiding eye area."
+      ]
+    },
+    {
+      "step_order": 2,
+      "slot_id": "MOISTURIZER",
+      "category": "basic",
+      "covered_concerns": [
+        "SKIN_DEHYDRATION"
+      ],
+      "product": {
+        "product_id": "PRD_0196C35A7120F401B0AF07E0",
+        "brand_name": "Clinique",
+        "product_name": "Moisture Surge™ 100H Auto-Replenishing Hydrator",
+        "purchase_url": null
+      },
+      "alternatives": [
+        {
+          "product_id": "PRD_14E07A86F004763939ECC64F",
+          "brand_name": "L'Oréal Group",
+          "product_name": "Glass Skin Liquid Cream",
+          "purchase_url": null
+        },
+        {
+          "product_id": "PRD_F03A97EB084E40BD698E3929",
+          "brand_name": "Murad UK",
+          "product_name": "Cellular Hydration Barrier Repair Cream",
+          "purchase_url": null
+        }
+      ],
+      "why_this_step": "This step directly supports basic hydration and dry or rough skin feel. Any support for blemishes or oiliness is indirect barrier care, not targeted treatment.",
+      "usage": {
+        "frequency": "Official directions: morning and night",
+        "quantity": null,
+        "instructions": [
+          "Use morning and night on clean skin."
+        ]
+      },
+      "cautions": []
+    },
+    {
+      "step_order": 3,
+      "slot_id": "TARGET_SERUM",
+      "category": "targeted",
+      "covered_concerns": [
+        "BROWN_SPOT_UNSPECIFIED",
+        "FRECKLE_LIKE_PATTERN",
+        "POST_ACNE_ERYTHEMA_OR_MARK"
+      ],
+      "product": {
+        "product_id": "PRD_986D7F0EF9879EC3619D2E0E",
+        "brand_name": "Clinique",
+        "product_name": "Even Better Clinical™ Dark Spot Clearing Serum",
+        "purchase_url": null
+      },
+      "alternatives": [
+        {
+          "product_id": "PRD_73CAC2A4F5A08455F03DE443",
+          "brand_name": "Eucerin",
+          "product_name": "DERMOPURE CLINICAL TRIPLE ACTION",
+          "purchase_url": null
+        },
+        {
+          "product_id": "PRD_CFD49F7D0710C38ACFDDACA6",
+          "brand_name": "The INKEY List USA",
+          "product_name": "10% Niacinamide Serum Duo",
+          "purchase_url": null
+        }
+      ],
+      "why_this_step": "This step provides basic daily care.",
+      "usage": {
+        "frequency": "This routine: morning only",
+        "quantity": null,
+        "instructions": [
+          "Spread serum all over your face, avoiding eye area.",
+          "Dispense 1 to 2 pumps onto fingertips.",
+          "Apply in the AM after your moisturiser."
+        ]
+      },
+      "cautions": [
+        "Spread serum all over your face, avoiding eye area."
+      ]
+    },
+    {
+      "step_order": 4,
+      "slot_id": "SUNSCREEN",
+      "category": "basic",
+      "covered_concerns": [],
+      "product": {
+        "product_id": "PRD_A4582FBBD0C1CF5BDEE1B7A7",
+        "brand_name": "Murad UK",
+        "product_name": "City Skin Age Defense Broad Spectrum SPF 50 | PA++++",
+        "purchase_url": null
+      },
+      "alternatives": [
+        {
+          "product_id": "PRD_0D15032C220EB091322181A7",
+          "brand_name": "Eau Thermale Avène",
+          "product_name": "Sun Protection Spray SPF50",
+          "purchase_url": null
+        },
+        {
+          "product_id": "PRD_1149D5B0CA8E186228256571",
+          "brand_name": "Eau Thermale Avène",
+          "product_name": "HYDRANCE SPF 30 Hydrating cream",
+          "purchase_url": null
+        }
+      ],
+      "why_this_step": "This is the daytime sun-care step.",
+      "usage": {
+        "frequency": "Generic care schedule: every morning",
+        "quantity": null,
+        "instructions": [
+          "[Generic sunscreen guidance] Use as the final morning skincare step. Follow the product label for amount and reapplication."
+        ]
+      },
+      "cautions": []
+    }
+  ],
+  "evening": [
+    {
+      "step_order": 1,
+      "slot_id": "CLEANSER",
+      "category": "basic",
+      "covered_concerns": [
+        "ACNE_PAPULAR",
+        "OPEN_COMEDONES"
+      ],
+      "product": {
+        "product_id": "PRD_5CE5889DE28BAF16438A5218",
+        "brand_name": "Clinique",
+        "product_name": "Anti-Blemish Solutions™ Cleansing Foam",
+        "purchase_url": null
+      },
+      "alternatives": [
+        {
+          "product_id": "PRD_3B14784B842B67F735BFF534",
+          "brand_name": "Inkey List",
+          "product_name": "Salicylic Acid Cleanser Duo",
+          "purchase_url": null
+        },
+        {
+          "product_id": "PRD_6AC9054C80C3C2F7FB738008",
+          "brand_name": "Inkey List",
+          "product_name": "Salicylic Acid Cleanser - 150ml",
+          "purchase_url": null
+        }
+      ],
+      "why_this_step": "This gentle cleansing step prepares skin for later care.",
+      "usage": {
+        "frequency": null,
+        "quantity": null,
+        "instructions": []
+      },
+      "cautions": [
+        "Massage gently over wet skin, avoiding eye area."
+      ]
+    },
+    {
+      "step_order": 2,
+      "slot_id": "EYE_CARE",
+      "category": "targeted",
+      "covered_concerns": [
+        "DARK_CIRCLE_PIGMENTARY"
+      ],
+      "product": {
+        "product_id": "PRD_3353ABD4707145021BFBA130",
+        "brand_name": "Cetaphil",
+        "product_name": "Hydrating Eye Gel",
+        "purchase_url": null
+      },
+      "alternatives": [
+        {
+          "product_id": "PRD_02672DB00DAA847A1FBF219E",
+          "brand_name": "Clinique",
+          "product_name": "Repairwear™ Anti-Gravity Eye Cream",
+          "purchase_url": null
+        },
+        {
+          "product_id": "PRD_810422B79D97F8909C5C848F",
+          "brand_name": "Clinique",
+          "product_name": "Clinique Smart Clinical Repair™ Wrinkle Correcting Eye Cream",
+          "purchase_url": null
+        }
+      ],
+      "why_this_step": "This step provides basic daily care.",
+      "usage": {
+        "frequency": "This routine: evening only",
+        "quantity": "Official directions: a pearl-sized amount",
+        "instructions": [
+          "Use this product only in its evening step in this routine; follow the current brand or package directions for application."
+        ]
+      },
+      "cautions": []
+    },
+    {
+      "step_order": 3,
+      "slot_id": "MOISTURIZER",
+      "category": "basic",
+      "covered_concerns": [
+        "SKIN_DEHYDRATION"
+      ],
+      "product": {
+        "product_id": "PRD_0196C35A7120F401B0AF07E0",
+        "brand_name": "Clinique",
+        "product_name": "Moisture Surge™ 100H Auto-Replenishing Hydrator",
+        "purchase_url": null
+      },
+      "alternatives": [
+        {
+          "product_id": "PRD_14E07A86F004763939ECC64F",
+          "brand_name": "L'Oréal Group",
+          "product_name": "Glass Skin Liquid Cream",
+          "purchase_url": null
+        },
+        {
+          "product_id": "PRD_F03A97EB084E40BD698E3929",
+          "brand_name": "Murad UK",
+          "product_name": "Cellular Hydration Barrier Repair Cream",
+          "purchase_url": null
+        }
+      ],
+      "why_this_step": "This step directly supports basic hydration and dry or rough skin feel. Any support for blemishes or oiliness is indirect barrier care, not targeted treatment.",
+      "usage": {
+        "frequency": "Official directions: morning and night",
+        "quantity": null,
+        "instructions": [
+          "Use morning and night on clean skin."
+        ]
+      },
+      "cautions": []
+    }
+  ],
+  "special_care": [],
+  "compatibility_notes": [
+    {
+      "status": "USAGE_SCHEDULE_NOTE",
+      "message": "Hydrating Eye Gel is scheduled only in the evening in this routine; official brand directions suggest morning and night. These describe the personalized schedule and the general brand directions separately."
+    },
+    {
+      "status": "USAGE_SCHEDULE_NOTE",
+      "message": "Even Better Clinical™ Dark Spot Clearing Serum is scheduled only in the morning in this routine; official brand directions suggest morning and night. These describe the personalized schedule and the general brand directions separately."
+    },
+    {
+      "status": "USAGE_SEQUENCE_NOTE",
+      "message": "Verified official facts for Even Better Clinical™ Dark Spot Clearing Serum contain conflicting sequence wording. This routine follows the explicit after-moisturizer direction; check the current package directions before use."
+    }
+  ]
+}

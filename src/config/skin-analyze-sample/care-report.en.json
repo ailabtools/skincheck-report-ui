@@ -1,0 +1,1968 @@
+{
+  "version": "skin-report-v1",
+  "language": "en",
+  "status": "complete",
+  "summary": {
+    "concern_count": 17
+  },
+  "warnings": [],
+  "concerns": [
+    {
+      "concern_id": "ACNE_PAPULAR",
+      "pmids": [
+        "26686685",
+        "29778512",
+        "29900576",
+        "33175359",
+        "33526498",
+        "33690970",
+        "34396785",
+        "36287541",
+        "36971768",
+        "36990057",
+        "37140216",
+        "37357642",
+        "39704835",
+        "40518055",
+        "40918108"
+      ],
+      "references": [
+        {
+          "pmid": "26686685",
+          "title": "Quality of life impact of childhood skin conditions measured using the Children's Dermatology Life Quality Index (CDLQI): a meta-analysis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26686685/"
+        },
+        {
+          "pmid": "29778512",
+          "title": "Dairy intake and acne development: A meta-analysis of observational studies.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29778512/"
+        },
+        {
+          "pmid": "29900576",
+          "title": "Association of the TNF-alpha gene promoter polymorphisms at nucleotide -238 and -308 with acne susceptibility: a meta-analysis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29900576/"
+        },
+        {
+          "pmid": "33175359",
+          "title": "Identifying the Impacts of Acne and the Use of Questionnaires to Detect These Impacts: A Systematic Literature Review.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33175359/"
+        },
+        {
+          "pmid": "33526498",
+          "title": "Views and experiences of people with acne vulgaris and healthcare professionals about treatments: systematic review and thematic synthesis of qualitative research.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33526498/"
+        },
+        {
+          "pmid": "33690970",
+          "title": "Vitamin D status and efficacy of vitamin D supplementation in acne patients: A systematic review and meta-analysis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33690970/"
+        },
+        {
+          "pmid": "34396785",
+          "title": "The Impact of Acne Treatment on Skin Bacterial Microbiota: A Systematic Review.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34396785/"
+        },
+        {
+          "pmid": "36287541",
+          "title": "Use of Patient-Reported Outcomes in Acne Vulgaris and Rosacea Clinical Trials From 2011 to 2021: A Systematic Review.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36287541/"
+        },
+        {
+          "pmid": "36971768",
+          "title": "Barrier function-related genes and proteins have an altered expression in acne-involved skin.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36971768/"
+        },
+        {
+          "pmid": "36990057",
+          "title": "Design and Methodological Issues of Within-Person (Split-Body) Randomized Controlled Trials Evaluating a Topical Treatment: A Systematic Review.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36990057/"
+        },
+        {
+          "pmid": "37140216",
+          "title": "Confocal microscopy and optical coherence tomography of inflammatory skin diseases in hairs and pilosebaceous units: A systematic review.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37140216/"
+        },
+        {
+          "pmid": "37357642",
+          "title": "Prevalence and risk factors of acne scars in patients with acne vulgaris.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37357642/"
+        },
+        {
+          "pmid": "39704835",
+          "title": "Analysis of the use of digital technologies in the preliminary diagnosis of dermatological diseases: a systematic review.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39704835/"
+        },
+        {
+          "pmid": "40518055",
+          "title": "Nanoformulated cannabidiol for skin disorders: A GRADE-based systematic review of therapeutic evidence and efficacy.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40518055/"
+        },
+        {
+          "pmid": "40918108",
+          "title": "Adipose-derived mesenchymal stem cells and their derivatives in inflammatory skin diseases: a systematic review.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40918108/"
+        }
+      ],
+      "display_name": "Papular acne-like appearance",
+      "summary": "The current analysis detected papular acne-like raised red bumps.",
+      "assessment": {
+        "severity": "unknown",
+        "severity_source": "unknown",
+        "local_severity": null,
+        "scores": [
+          {
+            "value": 93.0,
+            "role": "aggregate_context"
+          }
+        ],
+        "has_disagreement": false,
+        "has_regional_heterogeneity": false
+      },
+      "statements": {
+        "appearance_explanation": [
+          "Papular acne-like features are raised, inflamed-looking bumps without a clearly visible pus-filled center."
+        ],
+        "related_factor": [
+          "They may occur alongside comedone-like lesions, excess sebum and post-acne marks, but an image finding does not by itself establish acne diagnosis or severity."
+        ],
+        "general_care": [
+          "Use gentle cleansing, avoid squeezing or picking, and keep the routine non-irritating."
+        ],
+        "daily_care": [
+          "Avoid introducing several strong active products at once, especially when the skin is already irritated."
+        ],
+        "misconception_boundary": [
+          "Scrubbing or repeatedly drying the skin is not a reliable way to clear inflamed-looking bumps."
+        ],
+        "professional_evaluation": [
+          "Persistent, painful, widespread or scarring acne-like lesions should be assessed by a qualified professional."
+        ],
+        "use_limitation": []
+      }
+    },
+    {
+      "concern_id": "ANALYSIS_QUALITY",
+      "pmids": [
+        "12060471",
+        "25970844",
+        "28241182"
+      ],
+      "references": [
+        {
+          "pmid": "12060471",
+          "title": "Quantification of erythema using digital camera and computer-based colour image analysis: a multicentre study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12060471/"
+        },
+        {
+          "pmid": "25970844",
+          "title": "Technology and Technique Standards for Camera-Acquired Digital Dermatologic Images: A Systematic Review.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25970844/"
+        },
+        {
+          "pmid": "28241182",
+          "title": "Proposed Technical Guidelines for the Acquisition of Clinical Images of Skin-Related Conditions.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28241182/"
+        }
+      ],
+      "display_name": "Analysis quality",
+      "summary": "Analysis quality was identified in the current image analysis. This is an appearance-level finding and does not by itself establish a diagnosis or a single cause.",
+      "assessment": {
+        "severity": "unknown",
+        "severity_source": "unknown",
+        "local_severity": null,
+        "scores": [],
+        "has_disagreement": false,
+        "has_regional_heterogeneity": false
+      },
+      "statements": {
+        "appearance_explanation": [],
+        "related_factor": [],
+        "general_care": [],
+        "daily_care": [],
+        "misconception_boundary": [],
+        "professional_evaluation": [],
+        "use_limitation": []
+      }
+    },
+    {
+      "concern_id": "BROWN_SPOT_UNSPECIFIED",
+      "pmids": [
+        "36374742"
+      ],
+      "references": [
+        {
+          "pmid": "36374742",
+          "title": "A combination treatment of drug-laser-photon for melasma: A retrospective study of clinical cases.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36374742/"
+        }
+      ],
+      "display_name": "Unspecified brown-spot appearance",
+      "summary": "The current analysis detected brown-spot-like areas without assigning a specific diagnosis.",
+      "assessment": {
+        "severity": "unknown",
+        "severity_source": "unknown",
+        "local_severity": null,
+        "scores": [],
+        "has_disagreement": false,
+        "has_regional_heterogeneity": false
+      },
+      "statements": {
+        "appearance_explanation": [
+          "Brown spots describe localized darker areas on the skin. Similar-looking spots can arise from different processes, so appearance alone does not determine the cause."
+        ],
+        "related_factor": [
+          "Visibility can vary with sun exposure, age, prior inflammation and baseline skin tone."
+        ],
+        "general_care": [
+          "Use daily sun protection and avoid picking or irritating darker areas."
+        ],
+        "daily_care": [
+          "Track whether spots remain stable in size, shape and color rather than assuming all brown spots are the same."
+        ],
+        "misconception_boundary": [
+          "A brown spot detected by image analysis is not automatically a freckle, melasma, post-inflammatory pigmentation or mole."
+        ],
+        "professional_evaluation": [
+          "New, changing, irregular or otherwise concerning pigmented spots should be evaluated by a qualified professional."
+        ],
+        "use_limitation": []
+      }
+    },
+    {
+      "concern_id": "DARK_CIRCLE_PIGMENTARY",
+      "pmids": [
+        "33638928",
+        "33991032",
+        "41117156",
+        "41190633",
+        "42392651"
+      ],
+      "references": [
+        {
+          "pmid": "33638928",
+          "title": "Assessing the effectiveness of the combination therapy with fractional Er-YAG laser and platelet-rich plasma in treatment of periorbital dark circles patients: A clinical trial.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33638928/"
+        },
+        {
+          "pmid": "33991032",
+          "title": "Platelet-rich plasma versus carboxytherapy for the treatment of periocular hyperpigmentation; which approach is superior?",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33991032/"
+        },
+        {
+          "pmid": "41117156",
+          "title": "Efficacy and safety of injectable sodium hyaluronate with vitamin C, tranexamic acid, and glutathione for pigmented dark circles.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41117156/"
+        },
+        {
+          "pmid": "41190633",
+          "title": "A Systematic Review of Platelet-Rich Plasma Versus Platelet-Rich Fibrin for Periorbital Rejuvenation.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41190633/"
+        },
+        {
+          "pmid": "42392651",
+          "title": "Platelet-Rich Plasma and Platelet-Rich Fibrin in Periorbital Esthetics: Systematic Review and Clinical Applications.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42392651/"
+        }
+      ],
+      "display_name": "Pigmentary dark-circle appearance",
+      "summary": "The current analysis detected a pigmentary dark-circle appearance around the eyes.",
+      "assessment": {
+        "severity": "severe",
+        "severity_source": "score",
+        "local_severity": null,
+        "scores": [
+          {
+            "value": 48.0,
+            "role": "severity"
+          }
+        ],
+        "has_disagreement": true,
+        "has_regional_heterogeneity": false
+      },
+      "statements": {
+        "appearance_explanation": [
+          "Pigmentary dark circles describe under-eye darkness in which increased pigmentation appears to contribute to the visible color."
+        ],
+        "related_factor": [
+          "Under-eye darkness is often multifactorial; pigment, vessels, shadowing and skin structure can overlap in the same person."
+        ],
+        "general_care": [
+          "Use gentle eye-area skin care, avoid rubbing, keep the area moisturized and use sun protection appropriate for the eye area."
+        ],
+        "daily_care": [
+          "Avoid aggressive exfoliation or irritating products close to the eyes."
+        ],
+        "misconception_boundary": [
+          "A pigmentary dark-circle label does not prove a single cause or exclude vascular and structural components."
+        ],
+        "professional_evaluation": [
+          "Consider professional evaluation if under-eye discoloration is new, rapidly changing, one-sided or associated with other symptoms."
+        ],
+        "use_limitation": []
+      }
+    },
+    {
+      "concern_id": "ENLARGED_FACIAL_PORES",
+      "pmids": [
+        "30865350",
+        "31801404",
+        "33215751",
+        "36440737",
+        "39297705",
+        "41063894"
+      ],
+      "references": [
+        {
+          "pmid": "30865350",
+          "title": "New image analysis tool for facial pore characterization and assessment.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30865350/"
+        },
+        {
+          "pmid": "31801404",
+          "title": "A split-face randomized controlled trial of treatment with broadband light for enlarged facial pores.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31801404/"
+        },
+        {
+          "pmid": "33215751",
+          "title": "Visible characteristics and structural modifications relating to enlarged facial pores.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33215751/"
+        },
+        {
+          "pmid": "36440737",
+          "title": "\"The efficacy and adverse effects of treatment options for facial pores: A review article\".",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36440737/"
+        },
+        {
+          "pmid": "39297705",
+          "title": "An artificial intelligence powered study of enlarged facial pore prevalence on one million Chinese from different age groups and its correlation with environmental factors.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39297705/"
+        },
+        {
+          "pmid": "41063894",
+          "title": "A Non-invasive Imaging Approach to Evaluating the Immediate Mattifying Effects of Topical Skin Care Products: Method Standardization and Validation.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41063894/"
+        }
+      ],
+      "display_name": "Enlarged facial pores",
+      "summary": "The current analysis detected more visible or enlarged-looking pores in one or more facial regions.",
+      "assessment": {
+        "severity": "moderate",
+        "severity_source": "score",
+        "local_severity": "moderate",
+        "scores": [
+          {
+            "value": 68.0,
+            "role": "severity"
+          }
+        ],
+        "has_disagreement": true,
+        "has_regional_heterogeneity": true
+      },
+      "statements": {
+        "appearance_explanation": [
+          "Pores are the visible openings of hair follicles and sebaceous units. Their appearance can become more noticeable when oil, congestion, skin texture or age-related structural changes make the follicular openings look larger."
+        ],
+        "related_factor": [
+          "Pore visibility can differ across the forehead, cheeks and chin and may overlap with higher sebum, comedone-like features, cumulative sun exposure and natural skin aging."
+        ],
+        "general_care": [
+          "Use gentle cleansing, avoid aggressive extraction or scrubbing, maintain hydration, and use daily sun protection."
+        ],
+        "daily_care": [
+          "Focus on keeping the skin comfortable and reducing congestion rather than trying to physically 'close' pores."
+        ],
+        "misconception_boundary": [
+          "Pores do not permanently open and close like doors, and harsh cleansing does not permanently shrink them."
+        ],
+        "professional_evaluation": [
+          "If pore concerns are accompanied by persistent acne-like inflammation or scarring, consider professional evaluation."
+        ],
+        "use_limitation": []
+      }
+    },
+    {
+      "concern_id": "EXCESS_SEBUM",
+      "pmids": [
+        "16766489",
+        "34348343",
+        "35713012",
+        "35774045",
+        "41271145",
+        "41715896",
+        "30457892",
+        "30964238",
+        "36324215",
+        "36428277",
+        "37194909",
+        "37836398",
+        "38299457",
+        "40682377"
+      ],
+      "references": [
+        {
+          "pmid": "16766489",
+          "title": "The effect of 2% niacinamide on facial sebum production.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16766489/"
+        },
+        {
+          "pmid": "34348343",
+          "title": "The Efficacy and Safety of Chitosan on Facial Skin Sebum.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34348343/"
+        },
+        {
+          "pmid": "35713012",
+          "title": "Effects of a grapeseed oil (Vitis vinifera L.) loaded dermocosmetic nanoemulgel on biophysical parameters of facial skin: A split-face, blinded, placebo-controlled study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35713012/"
+        },
+        {
+          "pmid": "35774045",
+          "title": "The Moisturizing Efficacy of a Proprietary Dermo-Cosmetic Product( CLS02021) Versus Placebo in a 4-week Application Period.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35774045/"
+        },
+        {
+          "pmid": "41271145",
+          "title": "Acute effects of temperature fluctuations on skin health: A randomized, crossover trial.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41271145/"
+        },
+        {
+          "pmid": "41715896",
+          "title": "The Effect of Microneedling Mesotherapy, Chemical Exfoliation and Combination Therapy on Selected Skin Parameters and Cutibacterium acnes Colonization in Women With Oily Skin.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41715896/"
+        },
+        {
+          "pmid": "30457892",
+          "title": "Randomized Controlled Pilot Study of Dietary Supplementation with Turmeric or Herbal Combination Tablets on Skin Barrier Function in Healthy Subjects.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30457892/"
+        },
+        {
+          "pmid": "30964238",
+          "title": "Anti-sebum efficacy of guava toner: A split-face, randomized, single-blind placebo-controlled study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30964238/"
+        },
+        {
+          "pmid": "36324215",
+          "title": "Inhibition of lipogenesis and sebum secretion for Lotus corniculatus seed extract in vitro and in vivo.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36324215/"
+        },
+        {
+          "pmid": "36428277",
+          "title": "Compromised skin barrier induced by prolonged face mask usage during the COVID-19 pandemic and its remedy with proper moisturization.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36428277/"
+        },
+        {
+          "pmid": "37194909",
+          "title": "Efficacy of anti-sebum moisturizing cream containing 2% l-carnitine and 5% epigallocatechin gallate in seborrhea: A randomized clinical trial.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37194909/"
+        },
+        {
+          "pmid": "37836398",
+          "title": "Soy Protein Containing Isoflavones Improves Facial Signs of Photoaging and Skin Hydration in Postmenopausal Women: Results of a Prospective Randomized Double-Blind Controlled Trial.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37836398/"
+        },
+        {
+          "pmid": "38299457",
+          "title": "Efficacy of ceramides and niacinamide-containing moisturizer versus hydrophilic cream in combination with topical anti-acne treatment in mild to moderate acne vulgaris: A split face, double-blinded, randomized controlled trial.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38299457/"
+        },
+        {
+          "pmid": "40682377",
+          "title": "Clinical Efficacy of a Salicylic Acid-Containing Gel on Acne Management and Skin Barrier Function: A 21-Day Prospective Study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40682377/"
+        }
+      ],
+      "display_name": "Excess sebum",
+      "summary": "The current analysis detected a visibly oilier or sebum-related appearance in one or more facial regions.",
+      "assessment": {
+        "severity": "severe",
+        "severity_source": "score",
+        "local_severity": "moderate",
+        "scores": [
+          {
+            "value": 47.0,
+            "role": "severity"
+          }
+        ],
+        "has_disagreement": true,
+        "has_regional_heterogeneity": true
+      },
+      "statements": {
+        "appearance_explanation": [
+          "Sebum is the skin's natural surface oil. When more oil is visible at the surface, the skin may look shinier and pore or comedone-like features may also appear more noticeable."
+        ],
+        "related_factor": [
+          "Oiliness can vary by facial region and may occur together with visible pores or acne-like features. A sebum-related appearance does not by itself establish oily skin type, acne, or a single underlying cause."
+        ],
+        "general_care": [
+          "Use gentle cleansing and avoid aggressive scrubbing or repeated strong degreasing.",
+          "Oily-looking skin can still benefit from a lightweight moisturizer and daily sun protection."
+        ],
+        "daily_care": [
+          "Aim to reduce excess shine, congestion and irritation without leaving the skin persistently tight or stripped."
+        ],
+        "misconception_boundary": [
+          "More visible oil does not mean the skin should be scrubbed repeatedly or that moisturizer should always be stopped."
+        ],
+        "professional_evaluation": [
+          "If oiliness occurs with persistent inflamed acne-like lesions, painful nodules, or scarring risk, consider professional evaluation."
+        ],
+        "use_limitation": []
+      }
+    },
+    {
+      "concern_id": "FRECKLE_LIKE_PATTERN",
+      "pmids": [
+        "29057502",
+        "36317992",
+        "38970458"
+      ],
+      "references": [
+        {
+          "pmid": "29057502",
+          "title": "Validation of digital photographic reference scales for evaluating facial aging signs.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29057502/"
+        },
+        {
+          "pmid": "36317992",
+          "title": "[DNA-based prediction of human phenotypic traits for the medico-legal and forensic purposes].",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36317992/"
+        },
+        {
+          "pmid": "38970458",
+          "title": "Genome wide association study and meta-analysis identified multiple new risk loci for freckles in 4813 Chinese individuals.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38970458/"
+        }
+      ],
+      "display_name": "Freckle-like pattern",
+      "summary": "The current analysis detected a freckle-like pattern of small pigmented spots.",
+      "assessment": {
+        "severity": "unknown",
+        "severity_source": "unknown",
+        "local_severity": null,
+        "scores": [],
+        "has_disagreement": false,
+        "has_regional_heterogeneity": false
+      },
+      "statements": {
+        "appearance_explanation": [
+          "Freckle-like appearance describes multiple small, discrete pigmented spots. Image similarity does not establish the exact pigment subtype."
+        ],
+        "related_factor": [
+          "Freckle-like contrast can become more visible with sun exposure and varies with baseline skin tone and individual tendency."
+        ],
+        "general_care": [
+          "Use daily sun protection and avoid unnecessary irritation."
+        ],
+        "daily_care": [
+          "Monitor for stability and keep sun protection consistent."
+        ],
+        "misconception_boundary": [
+          "Freckle-like spots are not automatically interchangeable with other brown spots, melasma or mole-like lesions."
+        ],
+        "professional_evaluation": [
+          "Any spot that is new, changing, irregular or concerning should be professionally evaluated."
+        ],
+        "use_limitation": []
+      }
+    },
+    {
+      "concern_id": "OPEN_COMEDONES",
+      "pmids": [
+        "26094640",
+        "34396785",
+        "36922633",
+        "37140216",
+        "37423202",
+        "38489064",
+        "39269130",
+        "41365395",
+        "41703218",
+        "41853869",
+        "42098589",
+        "42357416"
+      ],
+      "references": [
+        {
+          "pmid": "26094640",
+          "title": "Analysis of comedone, sebum and porphyrin on the face and body for comedogenicity assay.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26094640/"
+        },
+        {
+          "pmid": "34396785",
+          "title": "The Impact of Acne Treatment on Skin Bacterial Microbiota: A Systematic Review.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34396785/"
+        },
+        {
+          "pmid": "36922633",
+          "title": "Genome-wide meta-analysis identifies novel loci conferring risk of acne vulgaris.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36922633/"
+        },
+        {
+          "pmid": "37140216",
+          "title": "Confocal microscopy and optical coherence tomography of inflammatory skin diseases in hairs and pilosebaceous units: A systematic review.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37140216/"
+        },
+        {
+          "pmid": "37423202",
+          "title": "The role of in vivo reflectance confocal microscopy for the management of acne: A systematic review.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37423202/"
+        },
+        {
+          "pmid": "38489064",
+          "title": "Circulating biomarkers of oxidative stress in people with acne vulgaris: a systematic review and meta-analysis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38489064/"
+        },
+        {
+          "pmid": "39269130",
+          "title": "Acne and the cutaneous microbiome: A systematic review of mechanisms and implications for treatments.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39269130/"
+        },
+        {
+          "pmid": "41365395",
+          "title": "Effects of nutritive and non-nutritive sweeteners on acne vulgaris: A systematic review.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41365395/"
+        },
+        {
+          "pmid": "41703218",
+          "title": "Prebiotics, Probiotics, and Postbiotics for Acne Vulgaris: A Systematic Review.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41703218/"
+        },
+        {
+          "pmid": "41853869",
+          "title": "Lactobacillus-Based Microbiome Therapy for Acne Vulgaris: A GRADE Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41853869/"
+        },
+        {
+          "pmid": "42098589",
+          "title": "Efficacy and Safety of Melaleuca alternifolia (Tea Tree) Oil for Acne-A Systematic Review and Meta-Analysis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42098589/"
+        },
+        {
+          "pmid": "42357416",
+          "title": "CBD-Containing Hemp Extracts and Isolated CBD for Acne: A Systematic Review of Anti-Inflammatory Mechanisms, Clinical Signals and Sustainability.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42357416/"
+        }
+      ],
+      "display_name": "Open-comedone-like appearance",
+      "summary": "The current analysis detected blackhead-like or open-comedone-like features.",
+      "assessment": {
+        "severity": "mild",
+        "severity_source": "score",
+        "local_severity": null,
+        "scores": [
+          {
+            "value": 74.0,
+            "role": "severity"
+          }
+        ],
+        "has_disagreement": false,
+        "has_regional_heterogeneity": false
+      },
+      "statements": {
+        "appearance_explanation": [
+          "Open comedones are visible follicular openings containing surface material that appears dark. The dark color is not simply dirt on the skin."
+        ],
+        "related_factor": [
+          "They can appear together with increased sebum, visible pores and other acne-like features, but one image finding does not establish an acne diagnosis or a single cause."
+        ],
+        "general_care": [
+          "Use gentle cleansing and avoid repeated squeezing, picking or abrasive scrubbing.",
+          "Choose skin-care products that are comfortable and do not intentionally leave the skin stripped."
+        ],
+        "daily_care": [
+          "Focus on reducing congestion and irritation while keeping the surrounding skin hydrated."
+        ],
+        "misconception_boundary": [
+          "Blackhead-like appearance is not evidence of poor hygiene, and aggressive extraction can increase irritation."
+        ],
+        "professional_evaluation": [
+          "If comedone-like lesions are widespread or occur with persistent inflamed acne-like lesions or scarring, consider professional evaluation."
+        ],
+        "use_limitation": []
+      }
+    },
+    {
+      "concern_id": "PHOTOAGING_FINE_LINES",
+      "pmids": [
+        "15674885",
+        "21194511",
+        "23732711",
+        "26322560",
+        "27781390",
+        "29947134",
+        "36583287",
+        "37247191",
+        "39927597",
+        "40876206",
+        "41319188",
+        "41754111"
+      ],
+      "references": [
+        {
+          "pmid": "15674885",
+          "title": "Interventions for photodamaged skin.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15674885/"
+        },
+        {
+          "pmid": "21194511",
+          "title": "[Statement Position Paper about photo-protection ot the Mexican Dermatology and Oncology Surgery Society].",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21194511/"
+        },
+        {
+          "pmid": "23732711",
+          "title": "Sunscreen and prevention of skin aging: a randomized trial.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23732711/"
+        },
+        {
+          "pmid": "26322560",
+          "title": "Optical Coherence Tomography Imaging of Normal, Chronologically Aged, Photoaged and Photodamaged Skin: A Systematic Review.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26322560/"
+        },
+        {
+          "pmid": "27781390",
+          "title": "A multicenter, placebo-controlled, double-blind clinical trial assessing the effects of a multicomponent nutritional supplement for treating photoaged skin in healthy women.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27781390/"
+        },
+        {
+          "pmid": "29947134",
+          "title": "Prospective, randomized, double-blind assessment of topical bakuchiol and retinol for facial photoageing.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29947134/"
+        },
+        {
+          "pmid": "36583287",
+          "title": "Effects of probiotics supplementation on skin photoaging and skin barrier function: A systematic review and meta-analysis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36583287/"
+        },
+        {
+          "pmid": "37247191",
+          "title": "Impact on facial skin aging signs of a 1-year standardized photoprotection over a classical skin care routine in skin phototypes II-VI individuals: A prospective randomized trial.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37247191/"
+        },
+        {
+          "pmid": "39927597",
+          "title": "Multi-Plant Concentrated Powder Improved Skin Whitening: A Double-Blinded, Randomized, and Placebo-Controlled Clinical Study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39927597/"
+        },
+        {
+          "pmid": "40876206",
+          "title": "Clinical evaluation of skin aging: a systematic review.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40876206/"
+        },
+        {
+          "pmid": "41319188",
+          "title": "Effects of fermented tea seed oil on the skin lipid barrier and microbiome of sensitive skin.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41319188/"
+        },
+        {
+          "pmid": "41754111",
+          "title": "Effects of Heat-Killed Lactobacillus acidophilus IDCC 3302 on Skin Aging Parameters: A Randomized, Double-Blind, Placebo-Controlled Trial in Healthy Adults.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41754111/"
+        }
+      ],
+      "display_name": "Photoaging and fine-line appearance",
+      "summary": "The current analysis detected fine-line or photoaging-related facial features.",
+      "assessment": {
+        "severity": "mild",
+        "severity_source": "overall_score",
+        "local_severity": "mild",
+        "scores": [
+          {
+            "value": 87.0,
+            "role": "aggregate_context"
+          }
+        ],
+        "has_disagreement": true,
+        "has_regional_heterogeneity": false
+      },
+      "statements": {
+        "appearance_explanation": [
+          "Fine lines are shallow surface lines that can become more visible with dehydration, repeated facial movement, cumulative sun exposure and natural skin aging."
+        ],
+        "related_factor": [
+          "Fine-line appearance can vary by facial region and may overlap with dryness, rough texture and deeper structural folds."
+        ],
+        "general_care": [
+          "Maintain moisturization and daily broad sun protection, and avoid unnecessary irritation."
+        ],
+        "daily_care": [
+          "Keep a consistent routine and introduce active anti-aging products gradually according to their official instructions and your skin tolerance."
+        ],
+        "misconception_boundary": [
+          "A fine-line score does not measure biological age or prove a specific cause."
+        ],
+        "professional_evaluation": [
+          "Professional evaluation is optional when cosmetic concerns are significant or when a changing skin finding is not clearly a simple fine line."
+        ],
+        "use_limitation": []
+      }
+    },
+    {
+      "concern_id": "POST_ACNE_ERYTHEMA_OR_MARK",
+      "pmids": [
+        "37768279"
+      ],
+      "references": [
+        {
+          "pmid": "37768279",
+          "title": "Evaluating skin colour diversity in the validation of scar assessment tools.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37768279/"
+        }
+      ],
+      "display_name": "Post-acne mark appearance",
+      "summary": "The current analysis detected red, purple or color-changed marks in areas compatible with prior acne-like activity.",
+      "assessment": {
+        "severity": "unknown",
+        "severity_source": "unknown",
+        "local_severity": null,
+        "scores": [
+          {
+            "value": 93.0,
+            "role": "aggregate_context"
+          }
+        ],
+        "has_disagreement": false,
+        "has_regional_heterogeneity": false
+      },
+      "statements": {
+        "appearance_explanation": [
+          "Post-acne marks can remain visible after an inflamed-looking lesion has settled. These marks are different from an active raised acne lesion."
+        ],
+        "related_factor": [
+          "Color and duration can vary with skin tone, inflammation, sun exposure and repeated irritation."
+        ],
+        "general_care": [
+          "Avoid picking, keep the skin barrier comfortable, and use daily sun protection."
+        ],
+        "daily_care": [
+          "Use a gentle routine and avoid repeatedly irritating areas that are already healing."
+        ],
+        "misconception_boundary": [
+          "A flat post-acne mark is not the same thing as an active acne lesion or a permanent scar."
+        ],
+        "professional_evaluation": [
+          "Seek professional evaluation if marks are changing unexpectedly or if active acne-like lesions continue to scar."
+        ],
+        "use_limitation": []
+      }
+    },
+    {
+      "concern_id": "ROUGH_SKIN_TEXTURE",
+      "pmids": [
+        "10606847",
+        "27518833",
+        "27997725",
+        "30414275",
+        "33068366",
+        "34117340",
+        "34260808",
+        "34515098",
+        "36367009",
+        "41117624",
+        "42454417"
+      ],
+      "references": [
+        {
+          "pmid": "10606847",
+          "title": "Improved topical treatment of lamellar ichthyosis: a double-blind study of four different cream formulations.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10606847/"
+        },
+        {
+          "pmid": "27518833",
+          "title": "Photodynamic therapy using intense pulsed light for treating actinic keratoses and photoaged skin of the dorsal hands: a randomized placebo-controlled study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27518833/"
+        },
+        {
+          "pmid": "27997725",
+          "title": "Efficacy of an emollient cream in the treatment of xerosis in diabetic foot: a double-blind, randomized, vehicle-controlled clinical trial.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27997725/"
+        },
+        {
+          "pmid": "30414275",
+          "title": "Cosmetic benefit of a biomimetic lamellar cream formulation on barrier function or the appearance of fine lines and wrinkles in randomized proof-of-concept clinical studies.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30414275/"
+        },
+        {
+          "pmid": "33068366",
+          "title": "A double-blinded, randomized, split-side, vehicle-controlled study of the efficacy of cleanser containing Acanthus ebracteatus Vahl., Suregada multiflora, and Acacia concinna in patients with atopic dermatitis: A pilot study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33068366/"
+        },
+        {
+          "pmid": "34117340",
+          "title": "Scientific validation of three-dimensional stereophotogrammetry compared to the IGAIS clinical scale for assessing wrinkles and scars after laser treatment.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34117340/"
+        },
+        {
+          "pmid": "34260808",
+          "title": "Effects of a combination of botanical actives on skin health and antioxidant status in post-menopausal women: A randomized, double-blind, placebo-controlled clinical trial.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34260808/"
+        },
+        {
+          "pmid": "34515098",
+          "title": "Assessing Light and Energy-Based Therapy by Optical Coherence Tomography and Reflectance Confocal Microscopy: A Randomized Trial of Photoaged Skin.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34515098/"
+        },
+        {
+          "pmid": "36367009",
+          "title": "Randomized comparative double-blind study assessing the difference between topically applied microbiome supporting skincare versus conventional skincare on the facial microbiome in correlation to biophysical skin parameters.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36367009/"
+        },
+        {
+          "pmid": "41117624",
+          "title": "Isoflavones improve vaginal atrophy, skin health, and sex-related hormones in postmenopausal women: a systematic review and meta-analysis of randomized controlled trials.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41117624/"
+        },
+        {
+          "pmid": "42454417",
+          "title": "Efficacy of recombinant human collagen serum for improving skin dryness and roughness in striae gravidarum: a clinical study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42454417/"
+        }
+      ],
+      "display_name": "Rough skin texture",
+      "summary": "The current analysis detected a rougher or less even skin-surface texture.",
+      "assessment": {
+        "severity": "mild",
+        "severity_source": "score",
+        "local_severity": null,
+        "scores": [
+          {
+            "value": 83.0,
+            "role": "severity"
+          }
+        ],
+        "has_disagreement": false,
+        "has_regional_heterogeneity": false
+      },
+      "statements": {
+        "appearance_explanation": [
+          "Rough texture describes an uneven-looking or uneven-feeling skin surface. It can become more noticeable when the skin is dehydrated, irritated, congested or affected by surface buildup."
+        ],
+        "related_factor": [
+          "Texture can vary by region and may overlap with dehydration, visible pores, comedone-like features or fine lines."
+        ],
+        "general_care": [
+          "Use gentle cleansing and regular moisturization, and avoid harsh physical scrubbing."
+        ],
+        "daily_care": [
+          "Keep the routine simple and introduce exfoliating or active products gradually only when their official instructions and your skin tolerance support use."
+        ],
+        "misconception_boundary": [
+          "A rough appearance does not mean stronger scrubbing is better."
+        ],
+        "professional_evaluation": [
+          "Consider professional evaluation if roughness is persistent with significant redness, pain, scaling or other symptoms."
+        ],
+        "use_limitation": []
+      }
+    },
+    {
+      "concern_id": "SKIN_APPEARANCE_AGE_ESTIMATE",
+      "pmids": [
+        "8552458",
+        "15369098",
+        "19392943",
+        "41061760"
+      ],
+      "references": [
+        {
+          "pmid": "8552458",
+          "title": "Factors influencing the accuracy of age estimates of unfamiliar faces.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8552458/"
+        },
+        {
+          "pmid": "15369098",
+          "title": "Comparing different classifiers for automatic age estimation.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15369098/"
+        },
+        {
+          "pmid": "19392943",
+          "title": "Experts on age estimation.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19392943/"
+        },
+        {
+          "pmid": "41061760",
+          "title": "Perceived Age Reduction After Rhytidoplasty: A Randomized Clinical Trial Comparing Three Surgical Techniques Using Human and AI Assessment.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41061760/"
+        }
+      ],
+      "display_name": "Skin appearance age estimate",
+      "summary": "Skin appearance age estimate was identified in the current image analysis. This is an appearance-level finding and does not by itself establish a diagnosis or a single cause.",
+      "assessment": {
+        "severity": "unknown",
+        "severity_source": "unknown",
+        "local_severity": null,
+        "scores": [],
+        "has_disagreement": false,
+        "has_regional_heterogeneity": false
+      },
+      "statements": {
+        "appearance_explanation": [],
+        "related_factor": [],
+        "general_care": [],
+        "daily_care": [],
+        "misconception_boundary": [],
+        "professional_evaluation": [],
+        "use_limitation": []
+      }
+    },
+    {
+      "concern_id": "SKIN_DEHYDRATION",
+      "pmids": [
+        "23341028",
+        "26563519",
+        "27306376",
+        "32239984",
+        "34891215",
+        "35753062",
+        "10086859",
+        "12430728",
+        "18616783",
+        "24595645",
+        "27001317",
+        "27425824",
+        "27548886",
+        "29923639",
+        "30099212",
+        "30166409",
+        "31840424",
+        "32006460",
+        "33673587",
+        "37357654",
+        "37853844",
+        "38417425",
+        "38816337",
+        "40408261",
+        "40682377",
+        "41041465",
+        "41622615"
+      ],
+      "references": [
+        {
+          "pmid": "23341028",
+          "title": "Transepidermal water loss in young and aged healthy humans: a systematic review and meta-analysis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23341028/"
+        },
+        {
+          "pmid": "26563519",
+          "title": "Moisturizers are effective in the treatment of xerosis irrespectively from their particular formulation: results from a prospective, randomized, double-blind controlled trial.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26563519/"
+        },
+        {
+          "pmid": "27306376",
+          "title": "Ambient humidity and the skin: the impact of air humidity in healthy and diseased states.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27306376/"
+        },
+        {
+          "pmid": "32239984",
+          "title": "A consistent skin care regimen leads to objective and subjective improvements in dry human skin: investigator-blinded randomized clinical trial.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32239984/"
+        },
+        {
+          "pmid": "34891215",
+          "title": "Humidification of indoor air for preventing or reducing dryness symptoms or upper respiratory infections in educational settings and at the workplace.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34891215/"
+        },
+        {
+          "pmid": "35753062",
+          "title": "\"Normal\" TEWL-how can it be defined? A systematic review.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35753062/"
+        },
+        {
+          "pmid": "10086859",
+          "title": "Effect of long-term use of moisturizer on skin hydration, barrier function and susceptibility to irritants.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10086859/"
+        },
+        {
+          "pmid": "12430728",
+          "title": "Hydration and plasticity following long-term use of a moisturizer: a single-blind study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12430728/"
+        },
+        {
+          "pmid": "18616783",
+          "title": "Measuring the effects of topical moisturizers on changes in stratum corneum thickness, water gradients and hydration in vivo.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18616783/"
+        },
+        {
+          "pmid": "24595645",
+          "title": "Skin barrier function in infancy: a systematic review.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24595645/"
+        },
+        {
+          "pmid": "27001317",
+          "title": "Effects of a New Emollient-Based Treatment on Skin Microflora Balance and Barrier Function in Children with Mild Atopic Dermatitis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27001317/"
+        },
+        {
+          "pmid": "27425824",
+          "title": "A new topical panthenol-containing emollient: Results from two randomized controlled studies assessing its skin moisturization and barrier restoration potential, and the effect on skin microflora.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27425824/"
+        },
+        {
+          "pmid": "27548886",
+          "title": "The effect of dietary intake of coenzyme Q10 on skin parameters and condition: Results of a randomised, placebo-controlled, double-blind study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27548886/"
+        },
+        {
+          "pmid": "29923639",
+          "title": "The revised EEMCO guidance for the in vivo measurement of water in the skin.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29923639/"
+        },
+        {
+          "pmid": "30099212",
+          "title": "NLC versus nanoemulsions: Effect on physiological skin parameters during regular in vivo application and impact on drug penetration.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30099212/"
+        },
+        {
+          "pmid": "30166409",
+          "title": "Effect of Humidified Noninvasive Ventilation on the Development of Facial Skin Breakdown.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30166409/"
+        },
+        {
+          "pmid": "31840424",
+          "title": "Clinical evidences of benefits from an advanced skin care routine in comparison with a simple routine.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31840424/"
+        },
+        {
+          "pmid": "32006460",
+          "title": "Hygiene and emollient interventions for maintaining skin integrity in older people in hospital and residential care settings.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32006460/"
+        },
+        {
+          "pmid": "33673587",
+          "title": "Prospective Randomized Controlled Trial on the Effects of Almonds on Facial Wrinkles and Pigmentation.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33673587/"
+        },
+        {
+          "pmid": "37357654",
+          "title": "Effects of winter indoor environment on the skin: Unveiling skin condition changes in Korea.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37357654/"
+        },
+        {
+          "pmid": "37853844",
+          "title": "The role of epidermal growth factor-containing topical products on recovery and post-inflammatory hyperpigmentation prevention after laser surgeries: A systematic review and meta-analysis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37853844/"
+        },
+        {
+          "pmid": "38417425",
+          "title": "Introducing the model of repeated exposure of skin to antiseptics: Randomised pilot trial.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38417425/"
+        },
+        {
+          "pmid": "38816337",
+          "title": "Effects of consecutive bed bathing with weak versus ordinary pressure on skin barrier recovery of hospitalised older adults: A within-person randomised controlled trial.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38816337/"
+        },
+        {
+          "pmid": "40408261",
+          "title": "Topical supplementation with physiological lipids rebalances the stratum corneum ceramide profile and strengthens skin barrier function in adults predisposed to atopic dermatitis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40408261/"
+        },
+        {
+          "pmid": "40682377",
+          "title": "Clinical Efficacy of a Salicylic Acid-Containing Gel on Acne Management and Skin Barrier Function: A 21-Day Prospective Study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40682377/"
+        },
+        {
+          "pmid": "41041465",
+          "title": "Safety and Clinical Efficacy of Kularis(TM), an Herbal Supplement for Mild to Severe Acne Vulgaris - A 12-Week Randomized, Double Blind, Placebo-Controlled Study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41041465/"
+        },
+        {
+          "pmid": "41622615",
+          "title": "Comprehensive Evaluation of Body Lotion in Alleviating Xerosis: A Multi-Omics Approach to Lipid Metabolism and Microbial Community Modulation.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41622615/"
+        }
+      ],
+      "display_name": "Skin dehydration appearance",
+      "summary": "The current analysis detected a lower-moisture or dehydration-related skin appearance.",
+      "assessment": {
+        "severity": "moderate",
+        "severity_source": "score",
+        "local_severity": null,
+        "scores": [
+          {
+            "value": 57.0,
+            "role": "severity"
+          }
+        ],
+        "has_disagreement": false,
+        "has_regional_heterogeneity": false
+      },
+      "statements": {
+        "appearance_explanation": [
+          "Low surface moisture can make skin feel tight and may make fine lines or rough texture look more noticeable, even when the skin also appears oily."
+        ],
+        "related_factor": [
+          "Moisture appearance can vary with cleansing, environment, barrier condition and recent skin-care exposure. Low moisture appearance is not the same as a diagnosis of dry skin disease."
+        ],
+        "general_care": [
+          "Use gentle cleansing, avoid unnecessary over-cleansing, and apply a moisturizer that is comfortable for your skin type.",
+          "Daily sun protection helps support a simple barrier-focused routine."
+        ],
+        "daily_care": [
+          "Prioritize consistent hydration and barrier-friendly care before adding multiple strong active products."
+        ],
+        "misconception_boundary": [
+          "Dehydrated-looking skin can occur in oily, dry or combination skin; oiliness and dehydration are not mutually exclusive."
+        ],
+        "professional_evaluation": [
+          "Seek professional evaluation if dryness is persistent and accompanied by marked cracking, inflammation, pain or significant itching."
+        ],
+        "use_limitation": []
+      }
+    },
+    {
+      "concern_id": "SKIN_TONE_CONTEXT",
+      "pmids": [
+        "857232",
+        "1402005",
+        "2390497",
+        "3661538",
+        "3684742",
+        "9066310",
+        "11554703",
+        "12950723",
+        "15065897",
+        "15793510",
+        "16134121",
+        "17250540",
+        "17469442",
+        "17651167",
+        "19000184",
+        "20923467",
+        "24033842",
+        "25562390",
+        "26346825",
+        "26997134",
+        "27062396",
+        "29318654",
+        "31012286",
+        "31864431",
+        "32157460",
+        "32196761",
+        "32621354",
+        "33511672",
+        "33583152",
+        "35607718",
+        "35986708",
+        "36210488",
+        "36751325",
+        "36975454",
+        "37829105",
+        "37881042",
+        "38021286",
+        "38786563",
+        "38875699",
+        "38978223",
+        "38992188",
+        "39014060",
+        "39211868",
+        "39314060",
+        "39404711",
+        "39627966",
+        "40061342",
+        "40122935",
+        "40537526",
+        "40662487",
+        "40710621",
+        "41073884",
+        "41336451",
+        "41429926",
+        "42080777"
+      ],
+      "references": [
+        {
+          "pmid": "857232",
+          "title": "Use of the pigmentometer, a new device for measuring skin albedo: relating skin color with a series of physiological measures.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/857232/"
+        },
+        {
+          "pmid": "1402005",
+          "title": "Skin color measurements in terms of CIELAB color space values.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1402005/"
+        },
+        {
+          "pmid": "2390497",
+          "title": "Measurement and perception of skin colour in a skin cancer survey.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2390497/"
+        },
+        {
+          "pmid": "3661538",
+          "title": "Observer perception of skin color in a study of malignant melanoma.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3661538/"
+        },
+        {
+          "pmid": "3684742",
+          "title": "Skin reflectance spectrophotometry.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3684742/"
+        },
+        {
+          "pmid": "9066310",
+          "title": "Relationship between skin color and sun exposure history: a statistical classification approach.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9066310/"
+        },
+        {
+          "pmid": "11554703",
+          "title": "Analytic quantification of phototype-related regional skin complexion.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11554703/"
+        },
+        {
+          "pmid": "12950723",
+          "title": "The relationship between constitutive pigmentation and sensitivity to ultraviolet radiation induced erythema is dose-dependent.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12950723/"
+        },
+        {
+          "pmid": "15065897",
+          "title": "Blood stasis contributions to the perception of skin pigmentation.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15065897/"
+        },
+        {
+          "pmid": "15793510",
+          "title": "Assessing the role of race in quantitative measures of skin pigmentation and clinical assessments of photosensitivity.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15793510/"
+        },
+        {
+          "pmid": "16134121",
+          "title": "Determination of an optimized conversion matrix for device independent skin color image analysis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16134121/"
+        },
+        {
+          "pmid": "17250540",
+          "title": "Development and validation of a new Skin Color Chart.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17250540/"
+        },
+        {
+          "pmid": "17469442",
+          "title": "A new method of skin erythrosis evaluation in digital images.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17469442/"
+        },
+        {
+          "pmid": "17651167",
+          "title": "Skin color measurement in Chinese female population: analysis of 407 cases from 4 major cities of China.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17651167/"
+        },
+        {
+          "pmid": "19000184",
+          "title": "Objective measurement of periocular pigmentation.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19000184/"
+        },
+        {
+          "pmid": "20923467",
+          "title": "Better understanding of digital photography for skin color measurement: With a special emphasis on light characteristics.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20923467/"
+        },
+        {
+          "pmid": "24033842",
+          "title": "Discrimination between cutaneous pigmentation and erythema: comparison of the skin colorimeters Dermacatch and Mexameter.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24033842/"
+        },
+        {
+          "pmid": "25562390",
+          "title": "Skin autofluorescence and complications of diabetes: does ethnic background or skin color matter?",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25562390/"
+        },
+        {
+          "pmid": "26346825",
+          "title": "In multiple situational light settings, visual observation for skin colour assessment is comparable with colorimeter measurement.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26346825/"
+        },
+        {
+          "pmid": "26997134",
+          "title": "Reliability of tristimulus colourimetry in the assessment of cutaneous bruise colour.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26997134/"
+        },
+        {
+          "pmid": "27062396",
+          "title": "Use of Munsell color charts to measure skin tone objectively in nursing home residents at risk for pressure ulcer development.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27062396/"
+        },
+        {
+          "pmid": "29318654",
+          "title": "Modification of the Fitzpatrick system of skin phototype classification for the Indian population, and its correlation with narrowband diffuse reflectance spectrophotometry.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29318654/"
+        },
+        {
+          "pmid": "31012286",
+          "title": "Optoacoustic mesoscopy analysis and quantitative estimation of specific imaging metrics in Fitzpatrick skin phototypes II to V.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31012286/"
+        },
+        {
+          "pmid": "31864431",
+          "title": "Research Techniques Made Simple: Cutaneous Colorimetry: A Reliable Technique for Objective Skin Color Measurement.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31864431/"
+        },
+        {
+          "pmid": "32157460",
+          "title": "Validation of a neonatal skin color scale.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32157460/"
+        },
+        {
+          "pmid": "32196761",
+          "title": "Analysis of facial redness by comparing VISIA((R)) from Canfield and CSKIN((R)) from Yanyun Technology.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32196761/"
+        },
+        {
+          "pmid": "32621354",
+          "title": "Subjective and objective skin colour of a farmworker group in the Limpopo Province, South Africa.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32621354/"
+        },
+        {
+          "pmid": "33511672",
+          "title": "Mobile snapshot hyperspectral imaging device for skin evaluation using diffractive optical elements.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33511672/"
+        },
+        {
+          "pmid": "33583152",
+          "title": "Objective color calibration for manufacturing facial prostheses.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33583152/"
+        },
+        {
+          "pmid": "35607718",
+          "title": "Repeatability and reproducibility of a hyperspectral imaging system for in vivo color evaluation.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35607718/"
+        },
+        {
+          "pmid": "35986708",
+          "title": "Accuracy and clinical relevance of an automated, algorithm-based analysis of facial signs from selfie images of women in the United States of various ages, ancestries and phototypes: A cross-sectional observational study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35986708/"
+        },
+        {
+          "pmid": "36210488",
+          "title": "Validity of self-reported skin color by using skin color evaluation scale.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36210488/"
+        },
+        {
+          "pmid": "36751325",
+          "title": "Reliability analysis of a novel measurement system for quantifying human skin color.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36751325/"
+        },
+        {
+          "pmid": "36975454",
+          "title": "Validity of a Self-Assessment Skin Tone Palette Compared to a Colorimeter for Characterizing Skin Color for Skin Cancer Research.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36975454/"
+        },
+        {
+          "pmid": "37829105",
+          "title": "A Novel Method to Determine Patient Skin Type: The Skin Analyzer.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37829105/"
+        },
+        {
+          "pmid": "37881042",
+          "title": "Generation of skin tone and pigmented region-modified images using a pigment discrimination model trained with an optical approach.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37881042/"
+        },
+        {
+          "pmid": "38021286",
+          "title": "Mitigating skin tone bias in linear array in vivo photoacoustic imaging with short-lag spatial coherence beamforming.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38021286/"
+        },
+        {
+          "pmid": "38786563",
+          "title": "Skin Tone Estimation under Diverse Lighting Conditions.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38786563/"
+        },
+        {
+          "pmid": "38875699",
+          "title": "Equity-Driven Sensing System for Measuring Skin Tone-Calibrated Peripheral Blood Oxygen Saturation (OptoBeat): Development, Design, and Evaluation Study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38875699/"
+        },
+        {
+          "pmid": "38978223",
+          "title": "A smartphone application for personalized facial aesthetic monitoring.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38978223/"
+        },
+        {
+          "pmid": "38992188",
+          "title": "Melanometry for objective evaluation of skin pigmentation in pulse oximetry studies.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38992188/"
+        },
+        {
+          "pmid": "39014060",
+          "title": "A survey of skin tone assessment in prospective research.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39014060/"
+        },
+        {
+          "pmid": "39211868",
+          "title": "ENCoDE - a skin tone and clinical dataset from a prospective trial on acute care patients.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39211868/"
+        },
+        {
+          "pmid": "39314060",
+          "title": "Hyperspectral Imaging Database of Human Facial Skin.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39314060/"
+        },
+        {
+          "pmid": "39404711",
+          "title": "Inclusive and Accurate Clinical Diagnostics Using Intelligent Computation and Smartphone Imaging.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39404711/"
+        },
+        {
+          "pmid": "39627966",
+          "title": "Comparative analysis of smartphone colorimeter apps and spectrophotometry for measuring forehead skin color in maxillofacial prosthesis fabrication.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39627966/"
+        },
+        {
+          "pmid": "40061342",
+          "title": "Comparison of methods for characterizing skin pigment diversity in research cohorts.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40061342/"
+        },
+        {
+          "pmid": "40122935",
+          "title": "The International Skin Spectra Archive (ISSA): a multicultural human skin phenotype and colour spectra collection.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40122935/"
+        },
+        {
+          "pmid": "40537526",
+          "title": "Beyond Fitzpatrick: automated artificial intelligence-based skin tone analysis in dermatological patients.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40537526/"
+        },
+        {
+          "pmid": "40662487",
+          "title": "Head-to-head: Anthropomorphic phantoms for evaluating the effect of skin tone on the accuracy of surface imaging systems.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40662487/"
+        },
+        {
+          "pmid": "40710621",
+          "title": "MST-AI: Skin Color Estimation in Skin Cancer Datasets.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40710621/"
+        },
+        {
+          "pmid": "41073884",
+          "title": "Comparison of methods for characterizing skin pigment diversity in research cohorts.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41073884/"
+        },
+        {
+          "pmid": "41336451",
+          "title": "Probe Site Specific Skin Tone Assessment and Perfusion Alteration for Assessment of Pulse Oximeter Accuracy: A Pilot Study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41336451/"
+        },
+        {
+          "pmid": "41429926",
+          "title": "Evaluating skin tone scales for dermatologic dataset labeling: a prospective-comparative study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41429926/"
+        },
+        {
+          "pmid": "42080777",
+          "title": "Optical limits in skin reflectance measurement: Quantifying melanin-dependent constraints on erythema detection.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42080777/"
+        }
+      ],
+      "display_name": "Skin-tone context",
+      "summary": "Skin-tone context was identified in the current image analysis. This is an appearance-level finding and does not by itself establish a diagnosis or a single cause.",
+      "assessment": {
+        "severity": "unknown",
+        "severity_source": "unknown",
+        "local_severity": null,
+        "scores": [],
+        "has_disagreement": false,
+        "has_regional_heterogeneity": false
+      },
+      "statements": {
+        "appearance_explanation": [],
+        "related_factor": [],
+        "general_care": [],
+        "daily_care": [],
+        "misconception_boundary": [],
+        "professional_evaluation": [],
+        "use_limitation": []
+      }
+    },
+    {
+      "concern_id": "SKIN_TYPE_COMBINATION",
+      "pmids": [
+        "15998330",
+        "16786345",
+        "25351787",
+        "27786295"
+      ],
+      "references": [
+        {
+          "pmid": "15998330",
+          "title": "Regional and seasonal variations in facial sebum secretions: a proposal for the definition of combination skin type.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15998330/"
+        },
+        {
+          "pmid": "16786345",
+          "title": "Comparison of sebum secretion, skin type, pH in humans with and without acne.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16786345/"
+        },
+        {
+          "pmid": "25351787",
+          "title": "A study on seasonal variation of skin parameters in Korean males.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25351787/"
+        },
+        {
+          "pmid": "27786295",
+          "title": "Sebum and Hydration Levels in Specific Regions of Human Face Significantly Predict the Nature and Diversity of Facial Skin Microbiome.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27786295/"
+        }
+      ],
+      "display_name": "Combination skin type",
+      "summary": "Combination skin type was identified in the current image analysis. This is an appearance-level finding and does not by itself establish a diagnosis or a single cause.",
+      "assessment": {
+        "severity": "unknown",
+        "severity_source": "unknown",
+        "local_severity": null,
+        "scores": [
+          {
+            "value": 48.0,
+            "role": "categorical_context"
+          }
+        ],
+        "has_disagreement": false,
+        "has_regional_heterogeneity": false
+      },
+      "statements": {
+        "appearance_explanation": [],
+        "related_factor": [],
+        "general_care": [],
+        "daily_care": [],
+        "misconception_boundary": [],
+        "professional_evaluation": [],
+        "use_limitation": []
+      }
+    },
+    {
+      "concern_id": "STRUCTURAL_FACIAL_FOLDS",
+      "pmids": [
+        "28145073",
+        "28913927",
+        "28987023",
+        "29019860",
+        "29740661",
+        "30534955",
+        "31195857",
+        "31689127",
+        "32416026",
+        "33851255",
+        "34255156",
+        "35066619",
+        "35279948",
+        "35394711",
+        "35419911",
+        "35974467",
+        "37247191",
+        "37626137",
+        "38462706",
+        "38518171",
+        "39178357",
+        "39331081",
+        "39594210",
+        "39761144",
+        "40620129",
+        "40747729",
+        "41348089",
+        "41532837",
+        "42029422",
+        "42187039"
+      ],
+      "references": [
+        {
+          "pmid": "28145073",
+          "title": "A multicenter, randomized, double-blind clinical study to evaluate the efficacy and safety of a new monophasic hyaluronic acid filler with lidocaine 0.3% in the correction of nasolabial fold.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28145073/"
+        },
+        {
+          "pmid": "28913927",
+          "title": "The efficacy and safety of a monophasic hyaluronic acid filler in the correction of nasolabial folds: A randomized, multicenter, single blinded, split-face study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28913927/"
+        },
+        {
+          "pmid": "28987023",
+          "title": "Efficacy and safety of a novel, soluble microneedle patch for the improvement of facial wrinkle.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28987023/"
+        },
+        {
+          "pmid": "29019860",
+          "title": "The Addition of Platelet-Rich Plasma to Facial Lipofilling: A Double-Blind, Placebo-Controlled, Randomized Trial.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29019860/"
+        },
+        {
+          "pmid": "29740661",
+          "title": "Effectiveness and Safety of Hyaluronic Acid Gel with Lidocaine for the Treatment of Nasolabial Folds: A Systematic Review and Meta-analysis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29740661/"
+        },
+        {
+          "pmid": "30534955",
+          "title": "A Preliminary Clinical Trial Comparing Split Treatments to the Face and Hand With Autologous Fat Grafting and Platelet-Rich Plasma (PRP): A 3D, IRB-Approved Study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30534955/"
+        },
+        {
+          "pmid": "31195857",
+          "title": "The efficacy and safety of BM-PHA for the correction of nasolabial folds: a multicenter, randomized, double-blind, split-face clinical trial.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31195857/"
+        },
+        {
+          "pmid": "31689127",
+          "title": "The efficacy and safety of Dermalax(TM) DEEP in the correction of moderate to severe nasolabial folds: a multicenter, randomized, double-blind clinical study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31689127/"
+        },
+        {
+          "pmid": "32416026",
+          "title": "Reduced pain with injection of hyaluronic acid with pre-incorporated lidocaine for nasolabial fold correction: A multicenter, double-blind, randomized, active-controlled, split-face designed, clinical study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32416026/"
+        },
+        {
+          "pmid": "33851255",
+          "title": "A Single-Center, Randomized, Double-Blind Clinical Trial to Compare the Efficacy and Safety of a New Monophasic Hyaluronic Acid Filler and Biphasic Filler in Correcting Nasolabial Fold.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33851255/"
+        },
+        {
+          "pmid": "34255156",
+          "title": "Tissue Fillers for the Nasolabial Fold Area: A Systematic Review and Meta-Analysis of Randomized Clinical Trials.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34255156/"
+        },
+        {
+          "pmid": "35066619",
+          "title": "Monophasic and Biphasic Hyaluronic Acid Fillers for Esthetic Correction of Nasolabial Folds: A Meta-Analysis of Randomized Controlled Trials.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35066619/"
+        },
+        {
+          "pmid": "35279948",
+          "title": "A randomized, multicenter study on a flexible hyaluronic acid filler in treatment of moderate-to-severe nasolabial folds in a Chinese population.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35279948/"
+        },
+        {
+          "pmid": "35394711",
+          "title": "Evaluation of the effect of injectable platelet-rich fibrin (I-PRF) in reducing the resorption of fat graft during facial lipostructure: A randomized clinical trial.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35394711/"
+        },
+        {
+          "pmid": "35419911",
+          "title": "A randomized, participant- and evaluator-blinded, matched-pair prospective study to compare the safety and efficacy between polycaprolactone-based fillers in the correction of nasolabial folds.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35419911/"
+        },
+        {
+          "pmid": "35974467",
+          "title": "Efficacy of a novel microneedle patch for rejuvenation of the nasolabial fold.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35974467/"
+        },
+        {
+          "pmid": "37247191",
+          "title": "Impact on facial skin aging signs of a 1-year standardized photoprotection over a classical skin care routine in skin phototypes II-VI individuals: A prospective randomized trial.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37247191/"
+        },
+        {
+          "pmid": "37626137",
+          "title": "Safety and Efficacy of Poly-L-Lactic Acid Filler (Gana V vs. Sculptra) Injection for Correction of the Nasolabial Fold: A Double-Blind, Non-Inferiority, Randomized, Split-Face Controlled Trial.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37626137/"
+        },
+        {
+          "pmid": "38462706",
+          "title": "Combined microfocused ultrasound and delicate pulsed light for facial rejuvenation: A prospective, randomized, and split-face study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38462706/"
+        },
+        {
+          "pmid": "38518171",
+          "title": "Clinical Evaluation of a Topical Unani Polyherbal Formulation in the Management of Photodamaged Facial skin: An open-label Standard Controlled Trial.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38518171/"
+        },
+        {
+          "pmid": "39178357",
+          "title": "A Randomized, Evaluator-Blinded, Multicenter Study to Compare Injectable Poly-D,L-Lactic Acid vs Hyaluronic Acid for Nasolabial Fold Augmentation.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39178357/"
+        },
+        {
+          "pmid": "39331081",
+          "title": "A Multicenter, Randomized, Double-Blind, Parallel-Grouped, Positive-Controlled, Non-Inferiority Clinical Study to Evaluate the Efficacy and Safety of Injectable Calcium Hydroxylapatite Microsphere Hydrogel Fillers in the Correction of Nasolabial Fold in Chinese Subjects.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39331081/"
+        },
+        {
+          "pmid": "39594210",
+          "title": "Best Practices for the Use of High-Frequency Ultrasound to Guide Aesthetic Filler Injections-Part 2: Middle Third of the Face, Nose, and Tear Troughs.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39594210/"
+        },
+        {
+          "pmid": "39761144",
+          "title": "Gene Analysis of Biostimulators: Poly-L-Lactic Acid Triggers Regeneration While Calcium Hydroxylapatite Induces Inflammation Upon Facial Injection.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39761144/"
+        },
+        {
+          "pmid": "40620129",
+          "title": "Noninferiority Study Comparing the Efficacy and Safety of a New Hyaluronic Acid (HA) Filler Containing Lidocaine With an Existing HA Filler for the Treatment of Nasolabial Fold Wrinkles: A Randomized, Double-Blind, Split-Face Trial.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40620129/"
+        },
+        {
+          "pmid": "40747729",
+          "title": "Multicenter, Randomized Split-Face Trial of a Crosslinked Hyaluronic Acid Fillers With Lidocaine for Nasolabial Fold Correction.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40747729/"
+        },
+        {
+          "pmid": "41348089",
+          "title": "Comparative Effectiveness of Deep Plane and Extended Deep Plane Facelifts in Lower Facial Rejuvenation.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41348089/"
+        },
+        {
+          "pmid": "41532837",
+          "title": "A Split Face Study Comparing the Effect of a PDLLA Based Product and PLLA on the Nasolabial Fold (NLF).",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41532837/"
+        },
+        {
+          "pmid": "42029422",
+          "title": "Twelve-Month Outcome of Nasolabial Fold Correction by a Novel Non-1,4-Butanediol Diglycidyl Ether, Click-Crosslinked, Long-Chain Hyaluronic Acid Product.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42029422/"
+        },
+        {
+          "pmid": "42187039",
+          "title": "Evaluation of a Novel Bimodal-Approach Radiofrequency Device for Lower Facial Tightening in Southeast Asian Patients: An Open-Label Prospective Study.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42187039/"
+        }
+      ],
+      "display_name": "Structural facial folds",
+      "summary": "Structural facial folds was identified in the current image analysis. This is an appearance-level finding and does not by itself establish a diagnosis or a single cause.",
+      "assessment": {
+        "severity": "mild",
+        "severity_source": "degree",
+        "local_severity": "mild",
+        "scores": [
+          {
+            "value": 87.0,
+            "role": "aggregate_context"
+          }
+        ],
+        "has_disagreement": true,
+        "has_regional_heterogeneity": true
+      },
+      "statements": {
+        "appearance_explanation": [],
+        "related_factor": [],
+        "general_care": [],
+        "daily_care": [],
+        "misconception_boundary": [],
+        "professional_evaluation": [],
+        "use_limitation": []
+      }
+    },
+    {
+      "concern_id": "VISIBLE_HYPERPIGMENTATION",
+      "pmids": [
+        "12100180",
+        "19845667",
+        "24033822",
+        "25950827",
+        "30381582",
+        "32089252",
+        "32092380",
+        "32478879",
+        "34958693",
+        "35224781",
+        "37374244",
+        "37608511",
+        "39921709",
+        "40922539",
+        "41493252"
+      ],
+      "references": [
+        {
+          "pmid": "12100180",
+          "title": "The effect of niacinamide on reducing cutaneous pigmentation and suppression of melanosome transfer.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12100180/"
+        },
+        {
+          "pmid": "19845667",
+          "title": "Reduction in the appearance of facial hyperpigmentation after use of moisturizers with a combination of topical niacinamide and N-acetyl glucosamine: results of a randomized, double-blind, vehicle-controlled trial.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19845667/"
+        },
+        {
+          "pmid": "24033822",
+          "title": "Reduction in facial hyperpigmentation after treatment with a combination of topical niacinamide and tranexamic acid: a randomized, double-blind, vehicle-controlled trial.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24033822/"
+        },
+        {
+          "pmid": "25950827",
+          "title": "Identification of Genes Expressed in Hyperpigmented Skin Using Meta-Analysis of Microarray Data Sets.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25950827/"
+        },
+        {
+          "pmid": "30381582",
+          "title": "A randomized study to evaluate the efficacy and effectiveness of two sunscreen formulations on Indian skin types IV and V with pigmentation irregularities.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30381582/"
+        },
+        {
+          "pmid": "32089252",
+          "title": "Formulation and clinical evaluation of the standardized Litchi chinensis extract for skin hyperpigmentation and aging treatments.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32089252/"
+        },
+        {
+          "pmid": "32092380",
+          "title": "Topical treatment strategies to manipulate human skin pigmentation.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32092380/"
+        },
+        {
+          "pmid": "32478879",
+          "title": "Pigmentation effects of blue light irradiation on skin and how to protect against them.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32478879/"
+        },
+        {
+          "pmid": "34958693",
+          "title": "Superior even skin tone and anti-ageing benefit of a combination of 4-hexylresorcinol and niacinamide.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34958693/"
+        },
+        {
+          "pmid": "35224781",
+          "title": "A new in vitro method to predict in vivo photoprotection of skin hyperpigmentation induced by visible light.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35224781/"
+        },
+        {
+          "pmid": "37374244",
+          "title": "Laser Treatment Monitoring with Reflectance Confocal Microscopy.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37374244/"
+        },
+        {
+          "pmid": "37608511",
+          "title": "A clinical evaluation of the efficacy and tolerability of a novel topical antioxidant formulation featuring vitamin C, astaxanthin, and fermented turmeric.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37608511/"
+        },
+        {
+          "pmid": "39921709",
+          "title": "Efficacy of formulations for treating hyperpigmentation: a systematic review and meta-analysis.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39921709/"
+        },
+        {
+          "pmid": "40922539",
+          "title": "Visible Light-Induced Pigmentation: Improved In Vivo Methodology for Measuring Efficacy of 30 Products in 9 Randomised Controlled Trials and Correlation With In Vitro Assessment.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40922539/"
+        },
+        {
+          "pmid": "41493252",
+          "title": "Clinical Evaluation of a Thiamidol-Based Regimen With SPF Compared With SPF Alone for Facial Hyperpigmentation.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41493252/"
+        }
+      ],
+      "display_name": "Visible hyperpigmentation",
+      "summary": "The current analysis detected areas of visibly increased pigmentation or uneven tone.",
+      "assessment": {
+        "severity": "mild",
+        "severity_source": "score",
+        "local_severity": null,
+        "scores": [
+          {
+            "value": 89.0,
+            "role": "severity"
+          }
+        ],
+        "has_disagreement": false,
+        "has_regional_heterogeneity": false
+      },
+      "statements": {
+        "appearance_explanation": [
+          "Visible hyperpigmentation describes areas that look darker than surrounding skin. This appearance can have multiple causes, so the image result should not be treated as a diagnosis."
+        ],
+        "related_factor": [
+          "Pigmentation contrast may be influenced by prior inflammation, cumulative sun exposure, skin tone and other factors."
+        ],
+        "general_care": [
+          "Use daily broad sun protection and avoid unnecessary irritation or picking."
+        ],
+        "daily_care": [
+          "Keep the routine consistent and gentle while monitoring whether darker areas change over time."
+        ],
+        "misconception_boundary": [
+          "Different pigmentation patterns are not automatically interchangeable diagnoses."
+        ],
+        "professional_evaluation": [
+          "Seek professional evaluation for new, rapidly changing, irregular or otherwise concerning pigmented areas."
+        ],
+        "use_limitation": []
+      }
+    }
+  ]
+}

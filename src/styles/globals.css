@@ -1,0 +1,72 @@
+@font-face {
+  font-family: 'Newsreader';
+  src: url('/fonts/newsreader-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Newsreader';
+  src: url('/fonts/newsreader-italic-latin.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  src: url('/fonts/material-symbols-outlined.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+}
+
+/* Tailwind base styles */
+@tailwind base;
+/* Tailwind component styles */
+@tailwind components;
+/* Tailwind utility styles */
+@tailwind utilities;
+
+@font-face {
+  font-family: Inter;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-inter: Inter, system-ui, sans-serif;
+}
+
+body {
+  color: #131b2e;
+  background: #faf8ff;
+}
+
+.derma-pro-page .font-serif {
+  font-family: Newsreader, Georgia, serif;
+}
+
+:focus-visible {
+  outline: 3px solid #007267;
+  outline-offset: 3px;
+}
+
+@layer components {
+  .action {
+    @apply inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border border-outline-variant bg-white px-4 py-2 text-sm font-semibold text-primary transition hover:bg-teal-50 disabled:cursor-wait disabled:opacity-60;
+  }
+  .action.primary {
+    @apply border-primary bg-primary text-white hover:bg-teal-800;
+  }
+  .action.compact {
+    @apply min-h-10 px-2.5 text-xs sm:px-3.5;
+  }
+}
+
+@media print {
+  .stitch-migrated-page {
+    overflow: visible;
+  }
+}
