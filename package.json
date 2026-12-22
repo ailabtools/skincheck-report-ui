@@ -15,7 +15,6 @@
   "keywords": ["skincheck", "skin-analysis", "skincare", "report-ui", "nextjs", "react"],
   "type": "module",
   "engines": { "node": ">=20.9.0" },
-  "packageManager": "pnpm@10.17.1",
   "scripts": {
     "dev": "next dev -H 127.0.0.1",
     "build": "next build",

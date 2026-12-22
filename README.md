@@ -8,13 +8,13 @@ An English Next.js template for turning a Skin Analysis Pro response into a repo
 
 ## Five-minute start
 
-Use Node.js 20.9 or newer with Corepack and pnpm 10.17.1.
+Use Node.js 20.9 or newer with npm.
 
 ```sh
 git clone https://github.com/ailabtools/skincheck-report-ui.git
 cd skincheck-report-ui
-corepack pnpm install --frozen-lockfile
-corepack pnpm dev
+npm install
+npm run dev
 ```
 
 Open [the local app](http://127.0.0.1:3000). **Demo** uses a bundled portrait, Pro analysis, English care report and sample catalog. You can try every step offline after installation. No account, API key or camera access is needed.
@@ -42,10 +42,10 @@ Review upstream [API behavior and credit rules](https://www.skincheck.pro/develo
 ## Checks and local production build
 
 ```sh
-corepack pnpm test
-corepack pnpm lint
-corepack pnpm build
-corepack pnpm start
+npm test
+npm run lint
+npm run build
+npm start
 ```
 
 Tests use local fixtures and mocked requests. Keep real portraits and credentials out of test data.
