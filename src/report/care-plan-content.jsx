@@ -59,19 +59,17 @@ const ConcernStatementList = ({ items, emptyLabel }) => {
   );
 };
 
-const StatCard = ({ label, value, detail, icon, tone, iconTone, valueTone }) => (
-  <div
-    className={`flex min-h-[106px] items-center gap-4 rounded-2xl border px-4 py-4 sm:px-4 ${tone}`}
-  >
+const StatCard = ({ label, value, detail, icon, iconTone, valueTone }) => (
+  <div className="flex min-w-0 items-center gap-3 rounded-xl border border-[#dfe7e6] bg-[#f8fafb] p-4">
     <span
-      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] text-[24px] shadow-[0_4px_10px_rgba(23,35,58,0.12)] ${iconTone}`}
+      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-xl ${iconTone}`}
     >
       <span className="material-symbols-outlined" aria-hidden="true">
         {icon}
       </span>
     </span>
     <div className="min-w-0 flex-1">
-      <p className={`text-sm font-semibold leading-5 ${valueTone}`}>{label}</p>
+      <p className="text-sm font-semibold leading-5 text-[#35445a] [overflow-wrap:anywhere]">{label}</p>
       <div className="mt-1 flex flex-wrap items-baseline gap-x-2">
         <p className={`text-2xl font-bold leading-7 tracking-[-0.03em] tabular-nums ${valueTone}`}>
           {value}
@@ -656,8 +654,8 @@ export default function CarePlanContent({ careReportData, recommendationData }) 
   const hasRoutine = Boolean(view.morning.length || view.evening.length || view.specialCare.length);
   if (!careReportData && !hasRoutine)
     return (
-      <main className="mx-auto w-full max-w-3xl px-4 py-10">
-        <section className="rounded-2xl border border-outline-variant bg-white p-6">
+      <main className="mx-auto w-full max-w-[1440px] px-4 pt-5 pb-24 sm:px-6 md:pb-10 lg:px-8">
+        <section className="rounded-xl border border-outline-variant bg-white p-5 shadow-xs sm:p-6 lg:p-7">
           <h1 className="text-xl font-semibold">{tx('title')}</h1>
           <p className="mt-3 leading-relaxed">
             This report includes skin measurements only. To view a care plan, include skincare
@@ -671,7 +669,7 @@ export default function CarePlanContent({ careReportData, recommendationData }) 
   return (
     <main
       id="main-content"
-      className="mx-auto min-w-0 w-full max-w-[1536px] space-y-7 px-4 pt-6 pb-24 sm:px-6 sm:pb-24 lg:px-10 md:pb-6"
+      className="mx-auto min-w-0 w-full max-w-[1440px] space-y-7 px-4 pt-5 pb-24 sm:px-6 md:pb-10 lg:px-8"
     >
       {reportWarnings.length > 0 && (
         <section
@@ -686,18 +684,18 @@ export default function CarePlanContent({ careReportData, recommendationData }) 
           </ul>
         </section>
       )}
-      <section className="relative overflow-hidden rounded-[24px] border border-[#bcefe6] bg-[#f2fbf9] p-5 sm:p-8 lg:p-10">
-        <div className="max-w-[720px] border-b border-[#cceee7] pb-7">
-          <div className="inline-flex min-h-8 items-center gap-2 rounded-full border border-[#9debdc] bg-[#dff8f2] px-3.5 py-1 text-xs font-semibold tracking-wide text-[#00685f]">
-            <span className="h-2 w-2 rounded-full bg-[#51b8aa]" />
+      <section className="rounded-xl border border-outline-variant bg-white p-5 shadow-xs sm:p-6 lg:p-7">
+        <div className="border-b border-[#e2e8eb] pb-5">
+          <div className="flex items-center gap-2 text-xs font-semibold tracking-wide text-[#00685f]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#00685f]" />
             {tx('eyebrow')}
           </div>
-          <h1 className="mt-4 text-[27px] font-bold leading-tight tracking-[-0.035em] text-[#101827] sm:text-[32px]">
+          <h1 className="mt-3 font-headline-lg text-headline-lg text-balance tracking-tight text-[#131b2e]">
             {tx('title')}
           </h1>
           {recommendation.overview ? (
             <p
-              className="mt-3 max-w-[700px] text-[15px] leading-[1.7] text-[#52627a]"
+              className="mt-2 max-w-4xl text-[15px] leading-6 text-[#52627a]"
               data-preserve-api-text="true"
             >
               {recommendation.overview}
@@ -712,8 +710,8 @@ export default function CarePlanContent({ careReportData, recommendationData }) 
         <div
           className={
             hasRoutine
-              ? 'grid grid-cols-1 gap-3 pt-6 sm:grid-cols-2 xl:grid-cols-4 xl:gap-4'
-              : 'max-w-md pt-6'
+              ? 'grid grid-cols-1 gap-3 pt-5 sm:grid-cols-2 xl:grid-cols-4 xl:gap-4'
+              : 'max-w-md pt-5'
           }
         >
           <StatCard
@@ -721,38 +719,34 @@ export default function CarePlanContent({ careReportData, recommendationData }) 
             value={view.priorityConcerns.length}
             detail={recommendationData ? tx('priorityCountDetail') : 'From your care report'}
             icon="priority_high"
-            tone="border-[#ffd3d8] bg-[#fffafa]"
-            iconTone="bg-[#ff405b] text-white"
-            valueTone="text-[#d91f39]"
+            iconTone="bg-[#f8e7e5] text-[#99423b]"
+            valueTone="text-[#99423b]"
           />
           {hasRoutine && (
             <>
               <StatCard
                 label={tx('morningCount')}
                 value={view.morning.length}
-                detail={`(${view.morning.length} ${tx('steps')})`}
+                detail={tx('steps')}
                 icon="light_mode"
-                tone="border-[#ffe2a1] bg-[#fffdfa]"
-                iconTone="bg-[#ff9f00] text-white"
-                valueTone="text-[#d66a00]"
+                iconTone="bg-[#f9eed8] text-[#855514]"
+                valueTone="text-[#855514]"
               />
               <StatCard
                 label={tx('eveningCount')}
                 value={view.evening.length}
-                detail={`(${view.evening.length} ${tx('steps')})`}
+                detail={tx('steps')}
                 icon="dark_mode"
-                tone="border-[#d9dcff] bg-[#fbfbff]"
-                iconTone="bg-[#5148e5] text-white"
-                valueTone="text-[#202a84]"
+                iconTone="bg-[#e7ebf6] text-[#445685]"
+                valueTone="text-[#445685]"
               />
               <StatCard
                 label={tx('productCount')}
                 value={shopping.primary_product_count ?? tx('notReturned')}
                 detail={tx('productCountDetail')}
                 icon="shopping_bag"
-                tone="border-[#bcefe6] bg-[#fbfefd]"
-                iconTone="bg-[#079b8c] text-white"
-                valueTone="text-[#08766e]"
+                iconTone="bg-[#dff2ec] text-[#00685f]"
+                valueTone="text-[#00685f]"
               />
             </>
           )}
@@ -843,13 +837,13 @@ export default function CarePlanContent({ careReportData, recommendationData }) 
                 <span className="block text-xs font-semibold text-[#718096]">
                   {'Current focus'}
                 </span>
-                <span className="mt-0.5 block truncate text-sm font-bold text-[#17233a]">
+                <span className="mt-0.5 block text-sm font-bold text-[#17233a] [overflow-wrap:anywhere]">
                   {selectedPriorityConcern?.concern?.display_name ||
                     selectedPriorityConcern?.concern_id}
                 </span>
               </span>
               <span
-                className={`hidden shrink-0 items-center gap-1 rounded-full border px-2 py-1 text-xs font-semibold min-[380px]:inline-flex ${severityToneFor(concernSeverityFor(selectedPriorityConcern)).badge}`}
+                className={`hidden shrink-0 items-center gap-1 rounded-full border px-2 py-1 text-xs font-semibold min-[480px]:inline-flex ${severityToneFor(concernSeverityFor(selectedPriorityConcern)).badge}`}
               >
                 {severityLabelFor(concernSeverityFor(selectedPriorityConcern), tx('notReturned'))}
               </span>
@@ -868,7 +862,7 @@ export default function CarePlanContent({ careReportData, recommendationData }) 
               />
             </div>
             {concernPickerOpen ? (
-              <div className="fixed inset-0 z-[90] flex items-end justify-center md:hidden">
+              <div className="fixed inset-0 z-[90] !mt-0 flex items-end justify-center md:hidden">
                 <button
                   aria-label={'Close focus selector'}
                   className="absolute inset-0 bg-slate-950/45"
@@ -883,17 +877,12 @@ export default function CarePlanContent({ careReportData, recommendationData }) 
                   role="dialog"
                 >
                   <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[#e5ebef] px-4 pb-3 pt-4">
-                    <div>
-                      <h3
-                        className="text-base font-bold text-[#17233a]"
-                        id="care-plan-concern-picker-title"
-                      >
-                        {'Choose a focus'}
-                      </h3>
-                      <p className="mt-0.5 text-xs text-[#718096]">
-                        {displayedPriorityConcerns.length} {'focus areas'}
-                      </p>
-                    </div>
+                    <h3
+                      className="text-base font-bold text-[#17233a]"
+                      id="care-plan-concern-picker-title"
+                    >
+                      Choose a focus ({displayedPriorityConcerns.length})
+                    </h3>
                     <button
                       aria-label={'Close'}
                       className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#f1f5f7] text-[#52627a] transition-colors hover:bg-[#e7edef] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00685f]"
@@ -925,7 +914,7 @@ export default function CarePlanContent({ careReportData, recommendationData }) 
                           <span className="w-7 shrink-0 text-center font-mono text-xs font-bold text-[#718096]">
                             {String(index + 1).padStart(2, '0')}
                           </span>
-                          <span className="min-w-0 flex-1 truncate text-sm font-semibold text-[#17233a]">
+                          <span className="min-w-0 flex-1 text-sm font-semibold text-[#17233a] [overflow-wrap:anywhere]">
                             {item.concern?.display_name || item.concern_id}
                           </span>
                           <span

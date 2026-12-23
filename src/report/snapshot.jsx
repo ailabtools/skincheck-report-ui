@@ -236,7 +236,7 @@ function ScoreDimensionDetailGrid({ snapshot }) {
                               {iconById[dimension.id] || 'circle'}
                             </span>
                           </span>
-                          <h4 className="break-words text-base font-semibold text-on-surface">
+                          <h4 className="text-lg font-semibold text-on-surface [overflow-wrap:anywhere]">
                             {dimension.name}
                           </h4>
                         </div>
@@ -647,7 +647,7 @@ function SkinQualityModuleBody({ module, detailSections, snapshot, onAction }) {
                 : 'border-outline-variant/40 bg-surface-container-lowest text-on-surface';
               return (
                 <div className={`min-w-0 rounded-xl border px-3 py-3 ${tone}`} key={row.label}>
-                  <span className="block truncate text-xs font-medium text-on-surface-variant">
+                  <span className="block text-xs font-medium text-on-surface-variant [overflow-wrap:anywhere]">
                     {isFullFace ? 'Full-face dehydrated area' : row.label}
                   </span>
                   <strong className={`mt-2 block ${MODULE_TYPOGRAPHY.primaryValue}`}>
@@ -3547,10 +3547,19 @@ function SnapshotContent({
   report,
   portrait,
   portraitAlt,
+  hideTopAdvisory,
   activeAnalysisModuleId,
   onActiveAnalysisModuleChange,
 }) {
   const snapshot = report?.snapshot;
+  const missingTime = 'Sampling time: Not available';
+  const reportMeta = String(snapshot?.copy?.reportMeta || '').trim() || missingTime;
+  const showTime = hideTopAdvisory
+    ? reportMeta !== missingTime
+    : Boolean(report?.report?.generatedAt);
+  const cardSurface = hideTopAdvisory
+    ? 'border-[#dce5e3] shadow-[0_1px_3px_rgba(15,23,42,0.04)]'
+    : 'border-slate-200 shadow-[0_8px_24px_rgba(15,23,42,0.05)]';
   const focusItems = Array.isArray(snapshot?.topConcerns) ? snapshot.topConcerns.slice(0, 3) : [];
   const focusTones = focusItems.map(item => getScoreTone(item.score));
   const overallTone = getScoreTone(report?.overall?.score);
@@ -3579,24 +3588,25 @@ function SnapshotContent({
       ? `${report.profile.estimatedSkinAge.value} ${report.profile.estimatedSkinAge.unit || ''}`.trim()
       : profile.skinAge || noValue;
   return (
-    <main className="w-full max-w-7xl mx-auto px-margin-sm md:px-margin py-space-lg space-y-space-xl pb-40">
+    <main
+      className={`mx-auto w-full max-w-[1440px] space-y-space-xl px-4 pt-5 sm:px-6 lg:px-8 ${hideTopAdvisory ? 'pb-8' : 'pb-40 md:pt-6'}`}
+    >
       <section className="space-y-space-md">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 border-b border-outline-variant/40 pb-space-sm">
-          <div>
-            <div className="flex items-center gap-2 mb-1">
+          <div className="min-w-0 [overflow-wrap:anywhere]">
+            <div className="mb-1 flex flex-wrap items-center gap-2">
               <span className="font-label-sm text-label-sm text-stitch-primary tracking-widest uppercase">
-                {brand.name} · Step 2
+                {brand.name} · 02
               </span>
-              <span className="text-outline-variant">{'|'}</span>
               <span className="font-label-sm text-label-sm text-on-surface-variant">
-                Skin analysis
+                {snapshot?.copy?.sourceLabel || 'Skin analysis'}
               </span>
             </div>
             <h1 className="font-headline-lg text-headline-lg text-on-background tracking-tight">
               {snapshot?.copy?.chapter || 'Skin snapshot & overview'}
             </h1>
           </div>
-          {report.report.generatedAt && (
+          {showTime && (
             <div className="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
               <span
                 className="material-symbols-outlined text-stitch-primary text-base"
@@ -3604,14 +3614,14 @@ function SnapshotContent({
               >
                 {'schedule'}
               </span>
-              <span className="">
-                {snapshot?.copy?.reportMeta || 'Sampling time: Not available'}
-              </span>
+              <span className="[overflow-wrap:anywhere]">{reportMeta}</span>
             </div>
           )}
         </div>
         <div className="grid w-full grid-cols-1 items-stretch gap-4 lg:grid-cols-[minmax(0,2.08fr)_minmax(360px,1fr)]">
-          <article className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_8px_24px_rgba(15,23,42,0.05)] sm:p-6">
+          <article
+            className={`flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-white p-4 sm:p-6 ${cardSurface}`}
+          >
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
               <h2 className="text-lg font-semibold text-on-surface sm:text-xl">
                 {snapshot?.copy?.overallTitle || 'Overall skin status'}
@@ -3715,7 +3725,9 @@ function SnapshotContent({
             </div>
           </article>
 
-          <article className="flex min-w-0 flex-col rounded-[22px] border border-slate-200/90 bg-white p-4 shadow-[0_8px_24px_rgba(15,23,42,0.05)] sm:p-6">
+          <article
+            className={`flex min-w-0 flex-col rounded-[22px] border bg-white p-4 sm:p-6 ${cardSurface}`}
+          >
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
               <div className="flex min-w-0 items-center gap-2.5">
                 <span
@@ -3726,11 +3738,11 @@ function SnapshotContent({
                     {'badge'}
                   </span>
                 </span>
-                <h2 className="text-lg font-semibold text-on-surface">
+                <h2 className="text-lg font-semibold text-on-surface [overflow-wrap:anywhere]">
                   {snapshot?.copy?.profileTitle || 'Skin profile'}
                 </h2>
               </div>
-              <span className="shrink-0 rounded-full border border-teal-100 bg-teal-50/80 px-2.5 py-1 text-xs font-medium text-teal-900 sm:text-xs">
+              <span className="max-w-full rounded-full border border-teal-100 bg-teal-50/80 px-2.5 py-1 text-xs font-medium text-teal-900 [overflow-wrap:anywhere]">
                 {snapshot?.copy?.profileBadge || snapshot?.copy?.sourceLabel || 'Structured result'}
               </span>
             </div>
@@ -3758,7 +3770,7 @@ function SnapshotContent({
                     </span>
                     {label}
                   </dt>
-                  <dd className="mt-2 break-words text-base font-semibold text-on-surface">
+                  <dd className="mt-2 text-lg font-semibold text-on-surface [overflow-wrap:anywhere]">
                     {value || noValue}
                   </dd>
                 </div>
@@ -3803,16 +3815,16 @@ function SnapshotContent({
               <h3 className="mb-2 text-sm font-semibold">
                 {snapshot?.quality?.title || 'Image quality signals'}
               </h3>
-              <dl className="grid grid-cols-2 gap-2 [&>div:last-child]:col-span-2">
+              <dl className="grid grid-cols-2 gap-2 [overflow-wrap:anywhere]">
                 {[faceRatioField, hairOcclusionField, orientationField]
                   .filter(Boolean)
                   .map(field => (
                     <div
-                      className="min-w-0 rounded-xl border border-slate-200/90 bg-slate-50/80 px-2 py-3 text-center sm:px-3"
+                      className="min-w-0 rounded-xl border border-slate-200/90 bg-slate-50/80 px-2 py-3 text-center last:odd:col-span-2 sm:px-3"
                       key={field.label}
                     >
                       <dt className="text-xs leading-4 text-slate-600">{field.label}</dt>
-                      <dd className="mt-1 text-xs font-semibold leading-4 text-on-surface [overflow-wrap:anywhere]">
+                      <dd className="mt-1 text-xs font-semibold leading-4 text-on-surface">
                         {field.value || noValue}
                       </dd>
                     </div>
@@ -3883,7 +3895,7 @@ function SnapshotContent({
                     <div className="flex min-w-0 flex-wrap gap-1.5">
                       {detailRows.slice(0, 2).map(([label], tagIndex) => (
                         <span
-                          className="max-w-full truncate rounded-lg border border-primary/15 bg-primary/5 px-2.5 py-1.5 text-xs font-semibold text-primary"
+                          className="max-w-full rounded-lg border border-primary/15 bg-primary/5 px-2.5 py-1.5 text-xs font-semibold text-primary [overflow-wrap:anywhere]"
                           key={`${label}-${tagIndex}`}
                         >
                           {label}
@@ -3899,7 +3911,7 @@ function SnapshotContent({
                   </div>
 
                   <div className="mt-5 min-h-[6.25rem]">
-                    <h3 className="flex items-center gap-2.5 text-xl font-bold leading-7 tracking-tight text-on-surface sm:text-2xl">
+                    <h3 className="flex items-center gap-2.5 text-xl font-bold leading-7 tracking-tight text-on-surface [overflow-wrap:anywhere] sm:text-2xl">
                       <span
                         className={`material-symbols-outlined shrink-0 text-[26px] ${tone.accent}`}
                         aria-hidden="true"
@@ -3945,12 +3957,10 @@ function SnapshotContent({
                     </div>
                   </div>
 
-                  <div className="mt-auto flex items-center justify-between gap-3 border-t border-slate-200 pt-4 sm:pt-5">
-                    <span className="min-w-0 truncate text-sm font-medium text-slate-400">
-                      {'Related map'}
-                    </span>
+                  <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-4 sm:pt-5">
+                    <span className="text-sm font-medium text-slate-500">Related map</span>
                     <a
-                      className="inline-flex shrink-0 items-center gap-1.5 text-base font-bold text-slate-900 transition-colors hover:text-primary"
+                      className="inline-flex min-w-0 max-w-full items-center gap-1.5 text-base font-bold text-slate-900 [overflow-wrap:anywhere] transition-colors hover:text-primary"
                       href={item.evidence?.layer ? '#maps' : '#domain-grid'}
                       onClick={
                         item.evidence?.layer
@@ -3987,8 +3997,8 @@ function SnapshotContent({
                   {'sentiment_satisfied'}
                 </span>
               </div>
-              <div>
-                <div className="flex items-center gap-2">
+              <div className="min-w-0 [overflow-wrap:anywhere]">
+                <div className="flex flex-wrap items-center gap-2">
                   <h2 className="font-headline-sm text-headline-sm text-[#14532D]">
                     {'Areas doing well'}
                   </h2>
@@ -4059,23 +4069,31 @@ function SnapshotContent({
   );
 }
 
-export default function SkinSnapshot(props) {
+export default function SkinSnapshot({ hideTopAdvisory = false, ...props }) {
   return (
     <>
-      <SnapshotContent {...props} />
-      <div className="no-print fixed inset-x-0 bottom-0 z-30 border-t border-outline-variant/60 bg-white/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 md:px-margin">
-          <span className="hidden text-sm font-semibold text-on-surface-variant md:block">
+      <SnapshotContent {...props} hideTopAdvisory={hideTopAdvisory} />
+      <div className="no-print fixed inset-x-0 bottom-0 z-30 border-t border-outline-variant/60 bg-white/95 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur">
+        <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <span className="hidden min-w-0 text-sm font-semibold text-on-surface-variant md:block">
             Step 2 · Skin snapshot
           </span>
-          <div className="grid w-full grid-cols-2 gap-2 md:w-auto">
-            <button type="button" onClick={() => props.onAction('maps')} className="action primary">
+          <div className="grid w-full min-w-0 grid-cols-2 gap-2 md:w-auto">
+            <button
+              type="button"
+              onClick={() => props.onAction('maps')}
+              className="action primary min-w-0 px-2 sm:px-4"
+            >
               <span className="material-symbols-outlined" aria-hidden="true">
                 map
               </span>
               Skin maps
             </button>
-            <button type="button" onClick={() => props.onAction('routine')} className="action">
+            <button
+              type="button"
+              onClick={() => props.onAction('routine')}
+              className="action min-w-0 px-2 sm:px-4"
+            >
               <span className="material-symbols-outlined" aria-hidden="true">
                 spa
               </span>

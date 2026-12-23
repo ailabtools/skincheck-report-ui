@@ -229,12 +229,13 @@ function LayerDirectory({
     const sidebar = sidebarRef.current;
     const reader = sidebar.parentElement;
     const fit = () => {
-      const top = reader.getBoundingClientRect().top;
+      const { top, height: readerHeight } = reader.getBoundingClientRect();
       const height = window.innerHeight;
       const inset = 16;
       sidebar.style.maxHeight = `${Math.max(180, height - Math.max(inset, top) - inset)}px`;
-      // Bound the reserved space when reading far down a long report.
-      reader.style.minHeight = `${Math.min(height * 1.25, height - top) - inset}px`;
+      // Reserve room for the expanded directory without pushing the footer away on scroll.
+      const reserve = Math.min(readerHeight, Math.min(height * 1.25, height - top) - inset);
+      reader.style.minHeight = `${Math.max(height - 2 * inset, reserve)}px`;
     };
     fit();
     const observer = observeToolbar(fit);
@@ -448,7 +449,7 @@ function LayerNavigation({
         const row = chip.parentElement;
         if (row.scrollWidth <= row.clientWidth) continue;
         const left = chip.getBoundingClientRect().left - row.getBoundingClientRect().left;
-        const inset = row.hasAttribute('data-dimensions') ? 12 : 0;
+        const inset = parseFloat(getComputedStyle(row).paddingLeft);
         if (left < inset || left + chip.offsetWidth > row.clientWidth - inset) {
           row.scrollLeft += left - (row.clientWidth - chip.offsetWidth) / 2;
         }
@@ -497,7 +498,7 @@ function LayerNavigation({
             data-dimensions
             role="group"
             aria-label="Analysis dimensions"
-            className={`${rowClass} px-3 py-2 max-md:[mask-image:linear-gradient(to_right,transparent,black_12px,black_calc(100%_-_12px),transparent)] md:gap-[5px] md:py-3 min-[1400px]:gap-1.5 min-[1400px]:px-4`}
+            className={`${rowClass} px-4 py-2 sm:px-6 md:px-3 max-md:[mask-image:linear-gradient(to_right,transparent,black_12px,black_calc(100%_-_12px),transparent)] md:gap-[5px] md:py-3 min-[1400px]:gap-1.5 min-[1400px]:px-4`}
           >
             {groups.map(group => {
               const active = group.id === activeGroup.id;
@@ -525,7 +526,7 @@ function LayerNavigation({
               );
             })}
           </div>
-          <div className="flex min-w-0 flex-col gap-2 border-t border-[#e0e9e8] bg-[#f6f9fa] px-3 py-2 md:flex-row md:items-center md:justify-between md:gap-4 md:rounded-b-xl min-[1400px]:px-4">
+          <div className="flex min-w-0 flex-col gap-2 border-t border-[#e0e9e8] bg-[#f6f9fa] px-4 py-2 sm:px-6 md:px-3 md:flex-row md:items-center md:justify-between md:gap-4 md:rounded-b-xl min-[1400px]:px-4">
             <div role="group" aria-label="Layers" className={rowClass}>
               {activeGroup.maps.map(view => (
                 <button
@@ -660,10 +661,7 @@ function MobileMapsView({
 
   return (
     <div className="maps-mobile-view md:hidden !bg-[#172236]">
-      <section
-        className="maps-mobile-stage !min-h-[200px] [&>:is(img,svg)]:!top-14 [&>:is(img,svg)]:!h-[calc(100%-7rem)]"
-        aria-label="Skin analysis image"
-      >
+      <section className="maps-mobile-stage" aria-label="Skin analysis image">
         <div className="maps-mobile-stage-title">
           <span className="maps-mobile-status-dot" />
           <span>{selectedView.title || selectedView.label || 'Skin analysis result'}</span>
@@ -795,7 +793,6 @@ function MobileMapsView({
           <button
             type="button"
             className="maps-mobile-previous-button"
-            aria-label={'Overview'}
             onClick={event => onAction?.('2. Skin Snapshot & Overview', event)}
           >
             <span className="material-symbols-outlined" aria-hidden="true">
@@ -807,6 +804,9 @@ function MobileMapsView({
             ref={evidenceButtonRef}
             type="button"
             className="maps-mobile-evidence-button"
+            aria-haspopup="dialog"
+            aria-expanded={evidenceOpen}
+            aria-label={`Evidence · ${fiveLayerTitles.title}`}
             onClick={() => setEvidenceOpen(true)}
           >
             <span className="material-symbols-outlined" aria-hidden="true">
@@ -820,7 +820,6 @@ function MobileMapsView({
           <button
             type="button"
             className="maps-mobile-report-button"
-            aria-label={'View the skincare routine, Step 4'}
             onClick={event => onAction?.('4. Skincare Routine & Care Plan', event)}
           >
             <span>{'Care plan'}</span>
@@ -973,7 +972,7 @@ function reportStatusForMobile(available, statusCopy) {
   return `Current layer status: ${available ? statusCopy.loaded : statusCopy.missing}`;
 }
 
-function AnalysisViews({ onAction, layer, report, portraits = {} }) {
+function AnalysisViews({ onAction, layer, report, portraits = {}, hideTopAdvisory }) {
   const mapsRef = React.useRef(null);
   // Fit the photo and its overlay together, independent of the current page scroll.
   React.useLayoutEffect(() => {
@@ -1005,7 +1004,7 @@ function AnalysisViews({ onAction, layer, report, portraits = {} }) {
       window.cancelAnimationFrame(pending);
       window.removeEventListener('resize', resize);
     };
-  }, [layer]);
+  }, [layer, hideTopAdvisory]);
 
   const evidence = report?.mapAnalysis || {};
   const fiveLayerTitles = FIVE_LAYER_TITLES;
@@ -1150,25 +1149,27 @@ function AnalysisViews({ onAction, layer, report, portraits = {} }) {
   return (
     <main
       ref={mapsRef}
-      className="detailed-maps-root flex-1 w-full px-margin-md md:px-margin py-space-md max-w-full md:space-y-space-md"
+      className="detailed-maps-root flex-1 mx-auto w-full max-w-[1440px] px-4 pt-4 pb-8 sm:px-6 md:space-y-space-md md:pt-5 lg:px-8"
     >
-      <div className="stitch-clinical-advisory bg-surface-container-low border border-outline-variant rounded-xl p-space-sm md:px-space-md hidden md:flex items-start sm:items-center justify-between gap-space-sm">
-        <div className="flex items-center gap-space-sm">
-          <span
-            className="material-symbols-outlined text-stitch-primary text-xl flex-shrink-0"
-            data-icon="info"
-          >
-            {'info'}
+      {!hideTopAdvisory && (
+        <div className="stitch-clinical-advisory bg-[#f1f7f6] border border-[#d9e7e5] rounded-xl p-space-sm md:px-space-md hidden md:flex items-start sm:items-center justify-between gap-space-sm">
+          <div className="flex items-center gap-space-sm">
+            <span
+              className="material-symbols-outlined text-stitch-primary text-xl flex-shrink-0"
+              data-icon="info"
+            >
+              {'info'}
+            </span>
+            <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+              {advisory}
+            </p>
+          </div>
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-label-sm bg-surface-container-lowest border border-outline-variant text-stitch-primary flex-shrink-0">
+            <span className="w-1.5 h-1.5 rounded-full bg-stitch-primary animate-pulse"></span>
+            {report?.mapAnalysis?.visual?.result ? statusCopy.loaded : statusCopy.missing}
           </span>
-          <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-            {advisory}
-          </p>
         </div>
-        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-label-sm bg-surface-container-lowest border border-outline-variant text-stitch-primary flex-shrink-0">
-          <span className="w-1.5 h-1.5 rounded-full bg-stitch-primary animate-pulse"></span>
-          {report?.mapAnalysis?.visual?.result ? statusCopy.loaded : statusCopy.missing}
-        </span>
-      </div>
+      )}
       {requestedView && selectedView.id && requestedView !== selectedView && (
         <p role="status" data-fallback className="bg-teal-50 px-3 py-2 text-sm text-teal-950">
           {requestedView.label} is unavailable. Showing {selectedView.label}.
@@ -1636,13 +1637,25 @@ function AnalysisViews({ onAction, layer, report, portraits = {} }) {
   );
 }
 
-export default function DetailedMapsPage({ onAction, layer = 'layerPore', report, portraits }) {
+export default function DetailedMapsPage({
+  onAction,
+  layer = 'layerPore',
+  report,
+  portraits,
+  hideTopAdvisory = false,
+}) {
   return (
     <div
-      className="derma-pro-page stitch-migrated-page min-h-dvh bg-[#faf8ff] text-[#131b2e]"
+      className="derma-pro-page stitch-migrated-page min-h-dvh bg-[#f5f7f9] text-[#131b2e]"
       data-selected-layer={layer}
     >
-      <AnalysisViews onAction={onAction} layer={layer} report={report} portraits={portraits} />
+      <AnalysisViews
+        onAction={onAction}
+        layer={layer}
+        report={report}
+        portraits={portraits}
+        hideTopAdvisory={hideTopAdvisory}
+      />
     </div>
   );
 }

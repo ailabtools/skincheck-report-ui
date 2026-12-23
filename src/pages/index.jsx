@@ -163,21 +163,23 @@ function Toolbar({ record, onLoad, step, onStep, liveEnabled }) {
 
   return (
     <header className="no-print border-b border-[#dce5e3] bg-white">
-      <div className="mx-auto max-w-7xl px-4 md:px-12">
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-4">
-          <div className="flex items-center gap-2.5">
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-primary text-white">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="flex min-h-[52px] flex-wrap items-center justify-between gap-x-3 gap-y-2 py-1.5">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary text-white">
               <Icon>dermatology</Icon>
             </span>
-            <span className="text-lg font-bold tracking-tight text-teal-950">{brand.name}</span>
+            <span className="text-base font-bold tracking-tight text-[#1e3935] [overflow-wrap:anywhere]">
+              {brand.name}
+            </span>
             <span
               role="status"
-              className="rounded-full bg-[#e6f6f2] px-2.5 py-1 text-xs font-semibold text-teal-800"
+              className="shrink-0 rounded-full border border-[#cfe7e2] bg-[#f0faf7] px-2.5 py-1 text-xs font-semibold text-[#007368]"
             >
               {record.label}
             </span>
           </div>
-          <div className="flex w-full flex-wrap items-center gap-1.5 sm:w-auto sm:gap-2">
+          <div className="flex w-full flex-wrap items-center gap-1.5 sm:w-auto sm:gap-2 max-sm:[&>button]:px-1.5 max-[370px]:[&_.material-symbols-outlined]:hidden">
             <button
               type="button"
               className="action compact grow"
@@ -225,7 +227,7 @@ function Toolbar({ record, onLoad, step, onStep, liveEnabled }) {
           </p>
         )}
         <nav
-          className="mt-3 flex items-stretch justify-between gap-1 sm:justify-start sm:gap-5"
+          className="flex items-stretch justify-between gap-1 sm:justify-start sm:gap-5"
           aria-label="Report sections"
         >
           {steps.map(([id, index, title]) => (
@@ -235,7 +237,7 @@ function Toolbar({ record, onLoad, step, onStep, liveEnabled }) {
               data-step={id}
               aria-current={step === id ? 'step' : undefined}
               className={
-                'inline-flex min-h-12 items-center justify-center gap-1 border-b-[3px] px-0.5 text-xs font-semibold transition-colors sm:gap-2 sm:px-2 sm:text-sm ' +
+                'inline-flex min-h-11 items-center justify-center gap-1 whitespace-nowrap border-b-2 px-0.5 text-xs font-semibold transition-colors sm:gap-2 sm:px-2 sm:text-sm ' +
                 (step === id
                   ? 'border-primary text-primary'
                   : 'border-transparent text-slate-600 hover:text-primary')
@@ -245,7 +247,7 @@ function Toolbar({ record, onLoad, step, onStep, liveEnabled }) {
               {id === 'pdf' ? (
                 <Icon>print</Icon>
               ) : (
-                <span className="font-mono text-[11px] sm:text-xs">{index}</span>
+                <span className="hidden font-mono text-[11px] min-[375px]:inline sm:text-xs">{index}</span>
               )}
               {title}
             </button>
@@ -265,7 +267,7 @@ class ReportBoundary extends Component {
   render() {
     if (this.state.failed)
       return (
-        <p className="mx-auto max-w-7xl p-8" role="alert">
+        <p className="mx-auto max-w-[1440px] px-4 py-5 sm:px-6 lg:px-8" role="alert">
           This report contains unsupported values. Import another Pro response or return to Demo.
         </p>
       );
@@ -318,7 +320,7 @@ export default function ReportStudio({ liveEnabled }) {
   const { report, portrait, careReportData, recommendationData } = record;
   const portraits = portrait ? { front: portrait } : {};
   return (
-    <div className="derma-pro-page min-h-dvh">
+    <div className="derma-pro-page min-h-dvh bg-[#f5f7f9] text-[#131b2e] print:bg-white">
       <Head>
         <title>{brand.name + ' · Skin analysis report'}</title>
         <meta name="robots" content="noindex, nofollow" />
@@ -333,6 +335,7 @@ export default function ReportStudio({ liveEnabled }) {
       <ReportBoundary key={revision}>
         {step === 'overview' && (
           <SkinSnapshot
+            hideTopAdvisory
             report={report}
             onAction={handleAction}
             portrait={portrait}
@@ -343,6 +346,7 @@ export default function ReportStudio({ liveEnabled }) {
         )}
         {step === 'maps' && (
           <DetailedMapsPage
+            hideTopAdvisory
             report={report}
             onAction={handleAction}
             portraits={portraits}
@@ -366,8 +370,10 @@ export default function ReportStudio({ liveEnabled }) {
         )}
       </ReportBoundary>
       {step !== 'pdf' && (
-        <footer className="no-print px-4 pb-28 pt-4 text-center text-xs leading-5 text-slate-600">
-          For skincare information only. Consult a qualified professional for medical concerns.
+        <footer className="no-print mx-auto max-w-[1440px] px-4 pb-28 text-xs leading-5 text-[#526660] sm:px-6 lg:px-8">
+          <p className="border-t border-[#dce5e3] pt-4">
+            For skincare information only. Consult a qualified professional for medical concerns.
+          </p>
         </footer>
       )}
     </div>

@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- Local data and blob images must retain their natural sizes for coordinate overlays. */
 import React from 'react';
 import { brand } from '../config/brand';
+import overviewCopy from '../config/report-page-copy.en';
 import CoordinateOverlay from '../shared/roi-overlay';
 import {
   getRoiLayers,
@@ -39,6 +40,8 @@ const PAGE_LABELS = {
   mapIntro: 'Review the facial visuals from this analysis to see where each skin finding appears.',
   dimensions: 'Analysis area',
   noImageOrCoordinates: 'No facial visual is available for this analysis.',
+  frontPhoto: 'Original front photo',
+  sampleBaseImage: 'Illustrative photo · visual example only',
   angle: 'View',
   fiveLayer: 'What this result means',
   measured: 'What was measured',
@@ -157,10 +160,85 @@ function ChapterHeading({ number, title, note }) {
   );
 }
 
-function SnapshotChapter({ report, labels }) {
+function ReportCover({ report, labels, portrait, sampleFallback, onPortraitError }) {
   const snapshot = report?.snapshot || {};
   const profile = snapshot.profile || report?.profile || {};
-  const quality = snapshot.quality || {};
+  const overall = { ...report?.overall, ...snapshot.overall };
+  const score = text(overall.score);
+  const tone = severityToneClass(overall.severityBand ?? overall.status ?? overall.score);
+  const fields = [
+    { label: labels.skinType, value: profile.skinType },
+    { label: labels.skinTone, value: profile.skinTone },
+    { label: labels.skinHue, value: profile.skinHue },
+    { label: labels.skinAge, value: profile.skinAge },
+  ];
+  const generatedAt = text(report?.report?.generatedAt);
+  // Shorten only the generated score sentence. Preserve custom conclusions verbatim.
+  const summary =
+    overall.summary === overviewCopy.overallSummary(overall.score)
+      ? 'Explore individual scores, observations and maps below.'
+      : text(overall.summary);
+
+  return (
+    <header className="pdf-cover">
+      <div className="pdf-cover-top">
+        <span>{brand.name}</span>
+        <span>{labels.report}</span>
+      </div>
+      <h1>{labels.title}</h1>
+      <div className="pdf-cover-subtitle">
+        <span>{labels.overview}</span>
+        {generatedAt && (
+          <dl className="pdf-report-meta">
+            <div>
+              <dt>{labels.generated}</dt>
+              <dd>{generatedAt}</dd>
+            </div>
+          </dl>
+        )}
+      </div>
+      <div className="pdf-cover-grid">
+        {portrait && (
+          <figure className="pdf-cover-portrait">
+            <img src={portrait} alt={labels.frontPhoto} onError={onPortraitError} />
+            {sampleFallback && (
+              <figcaption className="pdf-image-source-badge">{labels.sampleBaseImage}</figcaption>
+            )}
+          </figure>
+        )}
+        <div className="pdf-cover-results">
+          <div className="pdf-cover-summary">
+            <div>
+              <span>{labels.overallScore}</span>
+              {score ? (
+                <span className="pdf-cover-score">
+                  <strong>{score}</strong> / 100
+                </span>
+              ) : (
+                <b>{labels.notReturned}</b>
+              )}
+              <span className={`pdf-status ${tone}`}>
+                {text(overall.status) || labels.notReturned}
+              </span>
+            </div>
+            {summary && <p className="pdf-copy">{summary}</p>}
+          </div>
+          <div className="pdf-cover-profile-grid">
+            <DataTable rows={fields} labels={labels} />
+          </div>
+          <section className="pdf-cover-quality">
+            <h2>{labels.quality}</h2>
+            <DataTable rows={snapshot.quality?.fields} labels={labels} />
+          </section>
+        </div>
+      </div>
+      <p className="pdf-disclaimer">{labels.disclaimer}</p>
+    </header>
+  );
+}
+
+function SnapshotChapter({ report, labels }) {
+  const snapshot = report?.snapshot || {};
   const dimensions = array(
     snapshot.scoreDimensionCards ||
       snapshot.scoreDimensions ||
@@ -170,55 +248,15 @@ function SnapshotChapter({ report, labels }) {
   const modules = array(snapshot.analysisModules || report?.analysisModules);
   const domains = array(snapshot.domains || report?.domains);
   const findings = array(snapshot.topConcerns || report?.topConcerns);
-  const overall = snapshot.overall || report?.overall || {};
   return (
     <section className="pdf-chapter" id="snapshot">
       <ChapterHeading number="02" title={labels.step2} />
-      <section className="pdf-section">
-        <h3>{labels.overall}</h3>
-        <div className="pdf-highlight-grid">
-          <div>
-            <span>{labels.overallScore}</span>
-            <strong
-              className={`pdf-severity-value ${severityToneClass(overall.severityBand ?? overall.score)}`}
-            >
-              {text(overall.score) || labels.notReturned}
-            </strong>
-          </div>
-          <div>
-            <span>{labels.status}</span>
-            <strong
-              className={`pdf-severity-value ${severityToneClass(overall.severityBand ?? overall.status ?? overall.score)}`}
-            >
-              {text(overall.status) || labels.notReturned}
-            </strong>
-          </div>
-          <div>
-            <span>{labels.skinType}</span>
-            <strong>{text(profile.skinType) || labels.notReturned}</strong>
-          </div>
-          <div>
-            <span>{labels.skinTone}</span>
-            <strong>{text(profile.skinTone) || labels.notReturned}</strong>
-          </div>
-          <div>
-            <span>{labels.skinHue}</span>
-            <strong>{text(profile.skinHue) || labels.notReturned}</strong>
-          </div>
-          <div>
-            <span>{labels.skinAge}</span>
-            <strong>{text(profile.skinAge) || labels.notReturned}</strong>
-          </div>
-        </div>
-        {overall.summary ? <p className="pdf-copy">{overall.summary}</p> : null}
-      </section>
-      <section className="pdf-section">
-        <h3>{labels.quality}</h3>
-        <DataTable rows={quality.fields} labels={labels} />
-        {array(snapshot.basic?.returnedMetrics).length ? (
+      {array(snapshot.basic?.returnedMetrics).length > 0 && (
+        <section className="pdf-section">
+          <h3>{labels.overall}</h3>
           <DataTable rows={snapshot.basic.returnedMetrics} labels={labels} />
-        ) : null}
-      </section>
+        </section>
+      )}
       <section className="pdf-section">
         <h3>
           {labels.scoreDimensions} ({dimensions.length})
@@ -872,54 +910,34 @@ export default function PrintReportPage({
   portraits = {},
 }) {
   const labels = PAGE_LABELS;
-  const metadata = report?.report || {};
-  const reportDetails = [{ label: labels.generated, value: metadata.generatedAt }].filter(item =>
-    text(item.value)
-  );
+  const [failedFront, setFailedFront] = React.useState(null);
+  // A missing or failed original must not be replaced with the demo portrait.
+  const front = portraits?.front;
+  const availablePortraits =
+    front && front === failedFront ? { ...portraits, front: null } : portraits;
   return (
-    <div className="derma-pro-page pdf-report-page min-h-dvh bg-[#f5f7f7] text-[#172522]">
-      <div className="pdf-toolbar no-print">
-        <div>
-          <span className="pdf-live-dot" />
-          {labels.report}
+    <div className="derma-pro-page pdf-report-page min-h-dvh bg-[#f5f7f9] text-[#131b2e]">
+      <div className="no-print mx-auto w-full max-w-[1440px] px-4 pt-5 sm:px-6 lg:px-8">
+        <div className="pdf-toolbar">
+          <div>
+            <span className="pdf-live-dot" />
+            {labels.report}
+          </div>
+          <button type="button" onClick={() => window.print()}>
+            {labels.print}
+          </button>
         </div>
-        <button type="button" onClick={() => window.print()}>
-          {labels.print}
-        </button>
       </div>
       <main className="pdf-report-shell">
-        <header className="pdf-cover">
-          <div className="pdf-cover-top">
-            <span>{brand.name}</span>
-            <span>{labels.report}</span>
-          </div>
-          <h1>{labels.title}</h1>
-          <p>{labels.overview}</p>
-          <dl className="pdf-report-meta">
-            {reportDetails.length
-              ? reportDetails.map(item => (
-                  <div key={item.label}>
-                    <dt>{item.label}</dt>
-                    <dd>{item.value}</dd>
-                  </div>
-                ))
-              : null}
-          </dl>
-          <div className="pdf-cover-summary">
-            <span>{labels.overallScore}</span>
-            <strong>
-              {text(report?.snapshot?.overall?.score ?? report?.overall?.score) ||
-                labels.notReturned}
-            </strong>
-            <span>
-              {text(report?.snapshot?.overall?.status ?? report?.overall?.status) ||
-                labels.notReturned}
-            </span>
-          </div>
-          <p className="pdf-disclaimer">{labels.disclaimer}</p>
-        </header>
+        <ReportCover
+          report={report}
+          labels={labels}
+          portrait={availablePortraits?.front}
+          sampleFallback={portraits?.sampleFallback?.front}
+          onPortraitError={() => setFailedFront(front)}
+        />
         <SnapshotChapter report={report} labels={labels} />
-        <MapsChapter report={report} portraits={portraits} labels={labels} />
+        <MapsChapter report={report} portraits={availablePortraits} labels={labels} />
         {(careReportData || recommendationData) && (
           <CareChapter
             careReportData={careReportData}
