@@ -108,6 +108,7 @@ test('parses the Basic fixture without fabricating numeric scores', () => {
   );
   assert.equal(parsed.analysisModules.skinTone.available, false);
   assert.equal(parsed.summary.skinType.valueCode, 'combination');
+  assert.equal(parsed.metrics.pores.overall.available, false);
   assert.equal(parsed.metrics.pores.leftCheek.severity.code, 'mild');
   assert.equal(parsed.metrics.pores.leftCheek.valueLabel, 'Mild');
   assert.equal(parsed.metrics.moles.valueLabel, 'Moles detected');
@@ -116,6 +117,46 @@ test('parses the Basic fixture without fabricating numeric scores', () => {
     parsed.issues.some(issue => issue.code === 'MISSING_TRANSLATION'),
     false
   );
+});
+
+test('keeps full-face pores separate from regional readings and preserves raw Basic spots', () => {
+  const input = clone(basicFixture);
+  input.result.pores = { value: 0, confidence: 0.92 };
+
+  const parsed = parseBasicSkinAnalysisResponse(input, { locale: 'en' });
+  const { roughness, pigmentation } = parsed.analysisModules;
+  const { overall, leftCheek } = parsed.metrics.pores;
+
+  assert.equal(overall.available, true);
+  assert.equal(overall.value, 0);
+  assert.equal(overall.valueLabel, 'None');
+  assert.equal(overall.source.valuePath, 'result.pores.value');
+  assert.equal(overall.score.value, null);
+  assert.equal(leftCheek.valueLabel, 'Mild');
+  assert.deepEqual(roughness.raw.pores, input.result.pores);
+  assert.deepEqual(pigmentation.raw.skin_spot, input.result.skin_spot);
+  assert.ok(roughness.sourcePaths.includes('result.pores'));
+  assert.ok(pigmentation.sourcePaths.includes('result.skin_spot'));
+  assert.deepEqual(
+    parsed.issues
+      .filter(issue => issue.code === 'MISSING_FIELD_DEFINITION' && issue.severity === 'warning')
+      .map(issue => issue.path)
+      .sort(),
+    ['result.left_eyelids', 'result.right_eyelids', 'result.skin_spot']
+  );
+});
+
+test('excludes Basic-only fields and source paths even if present in a Pro response', () => {
+  const input = clone(proFixture);
+  input.result.pores = { value: 2, confidence: 0.8 };
+  input.result.skin_spot = clone(basicFixture.result.skin_spot);
+
+  const { roughness, pigmentation } = parseProSkinAnalysisResponse(input).analysisModules;
+  assert.ok(!Object.hasOwn(roughness.raw, 'pores'));
+  assert.ok(!Object.hasOwn(pigmentation.raw, 'skin_spot'));
+  assert.ok(!roughness.sourcePaths.includes('result.pores'));
+  assert.ok(!pigmentation.sourcePaths.includes('result.skin_spot'));
+  assert.equal(roughness.metrics.pores.overall.score.value, 68);
 });
 
 test('does not mutate the API response and keeps raw/visual data opt-in', () => {

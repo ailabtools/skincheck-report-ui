@@ -569,12 +569,12 @@ function SkinQualityModuleBody({ module, detailSections, snapshot, onAction }) {
                   className={`min-w-0 rounded-xl border px-3 py-3 ${degreeTone(degree)}`}
                   key={row.label}
                 >
-                  <div className="flex items-start justify-between gap-1.5">
+                  <div className="flex flex-wrap items-start justify-between gap-1.5 [overflow-wrap:anywhere]">
                     <span className="text-xs font-medium text-on-surface-variant">
                       {oilRegionLabels[regionKey]}
                     </span>
                     {degree ? (
-                      <span className="shrink-0 rounded border border-current/20 bg-white/70 px-1.5 py-0.5 text-xs font-semibold">
+                      <span className="max-w-full rounded border border-current/20 bg-white/70 px-1.5 py-0.5 text-xs font-semibold">
                         {degree}
                       </span>
                     ) : null}
@@ -3653,7 +3653,7 @@ function SnapshotContent({
                 )}
               </div>
 
-              <div className="contents sm:block sm:min-w-0 sm:space-y-4">
+              <div className="contents sm:block sm:min-w-0 sm:space-y-4 [overflow-wrap:anywhere]">
                 <div className="flex flex-wrap items-center gap-4 rounded-xl sm:border sm:border-slate-200 bg-white px-1 py-2 sm:gap-5 sm:px-5 sm:py-4">
                   <div
                     className="hidden h-[82px] w-[82px] shrink-0 place-items-center rounded-[50%] sm:grid p-[6px]"
@@ -3710,7 +3710,7 @@ function SnapshotContent({
                       />
                     )}
                   </div>
-                  <div className="mt-2 flex justify-between gap-2 text-xs text-on-surface-variant sm:text-xs">
+                  <div className="mt-2 flex flex-wrap justify-between gap-2 text-xs text-on-surface-variant">
                     {scoreScale.map(label => (
                       <span key={label}>{label}</span>
                     ))}
@@ -3931,11 +3931,11 @@ function SnapshotContent({
                       <dl className="divide-y divide-current/10">
                         {detailRows.map(([label, value], rowIndex) => (
                           <div
-                            className="flex items-start justify-between gap-3 py-3 first:pt-0 last:pb-0"
+                            className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 py-3 first:pt-0 last:pb-0 [overflow-wrap:anywhere]"
                             key={`${label || 'detail'}-${rowIndex}`}
                           >
                             <dt className="min-w-0 text-base text-slate-600">{label || noValue}</dt>
-                            <dd className="shrink-0 text-right text-base font-bold tabular-nums text-on-surface">
+                            <dd className="ml-auto max-w-full text-right text-base font-bold tabular-nums text-on-surface">
                               {value ?? noValue}
                             </dd>
                           </div>
@@ -4025,7 +4025,7 @@ function SnapshotContent({
                 className="bg-white/95 rounded-xl p-4 border border-[#BBF7D0] hover:border-[#86EFAC] hover:shadow-md transition-all flex flex-col justify-between shadow-xs"
               >
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-1 [overflow-wrap:anywhere]">
                     <span className="font-title-sm text-title-sm text-on-surface font-semibold flex items-center gap-1.5">
                       <span className="w-2 h-2 rounded-full bg-[#16A34A]"></span>
                       {domain.name || noValue}

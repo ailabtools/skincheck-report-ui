@@ -425,6 +425,7 @@ const ANALYSIS_MODULE_CONFIG = {
     scoreDimensionIds: ['rough', 'pores', 'blackhead'],
     summaryMetricKeys: [],
     metricKeys: ['pores', 'blackheads', 'roughness'],
+    basicRawFields: ['pores'],
     rawFields: [
       'rough',
       'enlarged_pore_count',
@@ -440,6 +441,7 @@ const ANALYSIS_MODULE_CONFIG = {
     scoreDimensionIds: ['melanin'],
     summaryMetricKeys: [],
     metricKeys: ['pigmentation', 'spots', 'moles'],
+    basicRawFields: ['skin_spot'],
     rawFields: ['melanin', 'melanin_mark', 'brown_spot', 'freckle', 'mole', 'melasma'],
   },
   acne: {
@@ -545,8 +547,12 @@ const buildAnalysisModules = ({ edition, result, summary, metrics, scoreModel })
       if (metrics[key]) moduleMetrics[key] = metrics[key];
     });
 
+    const rawFields =
+      edition === 'basic' && config.basicRawFields
+        ? [...config.rawFields, ...config.basicRawFields]
+        : config.rawFields;
     const raw = {
-      ...pickRawFields(result, config.rawFields),
+      ...pickRawFields(result, rawFields),
       ...pickRawFields(result.score_info || {}, config.scoreInfoFields || []),
     };
     const scoreRefs = scoreModel.dimensions
@@ -567,7 +573,7 @@ const buildAnalysisModules = ({ edition, result, summary, metrics, scoreModel })
       metrics: moduleMetrics,
       raw,
       sourcePaths: [
-        ...config.rawFields.map(field => `result.${field}`),
+        ...rawFields.map(field => `result.${field}`),
         ...(config.scoreInfoFields || []).map(field => `result.score_info.${field}`),
         ...scoreRefs.map(score => score.scorePath),
       ],
@@ -816,6 +822,7 @@ const buildProResult = (context, response) => {
 };
 
 const BASIC_FIELD_DEFINITIONS = {
+  pores: { key: 'pores', map: SEVERITY_CODES },
   pores_left_cheek: { key: 'poresLeftCheek', map: SEVERITY_CODES },
   pores_forehead: { key: 'poresForehead', map: SEVERITY_CODES },
   pores_jaw: { key: 'poresJaw', map: SEVERITY_CODES },
@@ -899,7 +906,7 @@ const buildBasicResult = (context, response) => {
 
   const metrics = {
     pores: {
-      overall: empty('pores'),
+      overall: fieldMetrics.pores || empty('pores'),
       forehead: fieldMetrics.pores_forehead || empty('poresForehead'),
       leftCheek: fieldMetrics.pores_left_cheek || empty('poresLeftCheek'),
       rightCheek: fieldMetrics.pores_right_cheek || empty('poresRightCheek'),
